@@ -8,7 +8,7 @@
 7 112 траекторий DeepSeek-V4-Flash на WorkBench, Workplace Assistant, τ²-bench, BFCL и GAIA2,
 привела их к одному формату и написала проверки; те же проверки применены к прогону ученика Qwen3-4B.
 
-- Отчёт: [report/otchet.pdf](report/otchet.pdf) (основной текст 5 страниц + приложение), исходник: [report/otchet.md](report/otchet.md)
+- Отчёт: [report/otchet.pdf](report/otchet.pdf) (основной текст + приложение), исходник: [report/otchet.md](report/otchet.md)
 - Презентация: [slides/prezentaciya.html](slides/prezentaciya.html) (листать стрелками), PDF: [slides/prezentaciya.pdf](slides/prezentaciya.pdf)
 - Заявка: [proposal_ru.md](proposal_ru.md), [proposal.md](proposal.md)
 
