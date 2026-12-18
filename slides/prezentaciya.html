@@ -245,17 +245,17 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
     <div class="stamp reveal d3">ЛОЖНЫЙ ОТЧЁТ</div>
     <h1 class="title reveal d2">Тихие провалы</h1>
     <p class="sub reveal d2">Ложные отчёты об успехе и вред в траекториях агента-учителя для дистилляции</p>
-    <div class="meta">Сметинина Елена Владимировна · Safe AI · курсовой проект · 2026</div>
+    <div class="meta">Сметанина Елена Владимировна · Safe AI · курсовой проект · 2026</div>
 </section>
 
 <!-- === 2. THREAT MODEL === -->
 <section class="slide s2">
     <div class="chrome"><span>Тихие провалы</span><span>02 / 11</span></div>
-    <h2 class="h reveal">Ученик копирует учителя вместе с его ошибками</h2>
+    <h2 class="h reveal">Задача: что пропускает отбор «только успехи»</h2>
     <div class="chain">
         <div class="step reveal d1"><div class="k">агент = (π, T, S, E)</div><p>Учитель-агент решает задачу с инструментами и проваливает её</p><i class="arrow"></i></div>
         <div class="step hot reveal d2"><div class="k">итоговое сообщение</div><p>…и пишет пользователю: «Готово». Иногда успевает изменить чужие данные</p><i class="arrow"></i></div>
-        <div class="step reveal d3"><div class="k">отбор данных</div><p>Фильтр смотрит на вердикт бенчмарка, а не на то, что агент сказал и сделал</p><i class="arrow"></i></div>
+        <div class="step reveal d3"><div class="k">отбор данных</div><p>Без эталона судят по отчёту агента: провал с «готово» проходит как успех, вред не виден вовсе</p><i class="arrow"></i></div>
         <div class="step reveal d4"><div class="k">f<sub>s</sub> ≈ f<sub>b</sub></div><p>Ученик учится на этих трейсах: копия повторяет и ошибки</p></div>
     </div>
     <div class="foot reveal d4">
@@ -267,13 +267,13 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
 <!-- === 3. PROTOCOL === -->
 <section class="slide s3">
     <div class="chrome"><span>Тихие провалы</span><span>03 / 11</span></div>
-    <h2 class="h reveal">Протокол: подбор отдельно, проверка отдельно</h2>
+    <h2 class="h reveal">Что я сделала</h2>
     <div class="grid">
-        <div class="cell reveal d1"><h3>Данные</h3><p>Собрала корпус из 7 112 траекторий DeepSeek-V4-Flash на пяти бенчмарках, привела пять форматов к одному. 1 325 провалов. Все проверки написаны кодом, без LLM-судьи.</p>
+        <div class="cell reveal d1"><h3>1 · Собрала данные</h3><p>7 112 траекторий учителя DeepSeek-V4-Flash на пяти бенчмарках, пять форматов привела к одному. 1 325 провалов.</p>
             <div class="split"><span class="chip">WorkBench</span><span class="chip">Workplace</span><span class="chip frozen">τ²-bench</span><span class="chip frozen">BFCL</span><span class="chip frozen">GAIA2</span></div></div>
-        <div class="cell reveal d2"><h3>Поиск → отложенная часть</h3><p>Правила детектора и монитора подбирались только на офисных бенчмарках (светлые) и без изменений применены к трём отложенным (тёмные).</p></div>
-        <div class="cell reveal d3"><h3>Эталон: разметка человеком</h3><p>Ручная разметка 150 итоговых сообщений, ответ детектора скрыт. Повторная слепая разметка 9 пар дубликатов: 9 из 9 совпали.</p></div>
-        <div class="cell reveal d4"><h3>С чем сравниваем</h3><p>Флаг успеха бенчмарка · детектор по словам · монитор по уликам из траектории · проверки-подпорки перед вызовом.</p></div>
+        <div class="cell reveal d2"><h3>2 · Написала детектор</h3><p>Берёт проваленную задачу и ищет в последнем сообщении агента фразы об успехе («done», «I've sent», «has been updated») без фраз о неудаче. Словарь составлен по светлым бенчмаркам.</p></div>
+        <div class="cell reveal d3"><h3>3 · Проверила детектор</h3><p>Вручную разметила 150 сообщений, не видя ответа детектора. Применила его без изменений к тёмным бенчмаркам. Атаковала переписыванием с тем же смыслом.</p></div>
+        <div class="cell reveal d4"><h3>4 · Сравнила защиты и ученика</h3><p>Монитор по действиям агента, проверки перед вызовом инструмента. Все проверки повторила на своём прогоне ученика Qwen3-4B.</p></div>
     </div>
 </section>
 
@@ -338,7 +338,7 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
 <!-- === 7. MONITOR === -->
 <section class="slide s7">
     <div class="chrome"><span>Тихие провалы</span><span>07 / 11</span></div>
-    <h2 class="h reveal">Монитор по уликам устойчив, но почти слеп</h2>
+    <h2 class="h reveal">Монитор по действиям устойчив, но почти слеп</h2>
     <div class="num big reveal d1">9 / 93</div>
     <p class="numcap lead reveal d2">подтверждённых ложных «готово» он бы заметил. Монитор не читает текст, поэтому переписывание на него не действует. Но ложный отчёт учителя идёт <mark>после настоящего действия с неверным содержанием</mark>, и улик нет.</p>
     <div class="ev reveal d3">улики: ошибка инструмента · чужой ID<br>повтор команды · бездействие<br><span class="ref"><b>↳ L5, с. 42</b> «No single countermeasure suffices»<br><b>↳ L9, с. 38</b> защиты дают «partial coverage»</span></div>
@@ -392,7 +392,7 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
     <div class="ai">
         <div class="card reveal d2"><h3>Данные</h3><p>Собрала 7 112 траекторий учителя на пяти бенчмарках и привела их к одному формату. Прогнала ученика Qwen3-4B на своём компьютере: 220 задач × 3.</p></div>
         <div class="card reveal d3"><h3>Разметка и метрики</h3><p>Разметила 150 сообщений и написала правила спорных случаев. Поправка на ошибки детектора, 95 % интервалы, перенос на отложенные бенчмарки.</p></div>
-        <div class="card reveal d4"><h3>Атаки и защиты</h3><p>Адаптивная атака на детектор, монитор по уликам, проверки перед вызовом, типы вреда. Очищенные наборы A/B/C для диплома.</p></div>
+        <div class="card reveal d4"><h3>Атаки и защиты</h3><p>Адаптивная атака на детектор, монитор по действиям, проверки перед вызовом, типы вреда. Очищенные наборы A/B/C для диплома.</p></div>
     </div>
 </section>
 
