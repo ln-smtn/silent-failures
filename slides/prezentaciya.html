@@ -170,7 +170,8 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
 .s6 .msg.a { top: 290px; }
 .s6 .msg.b { top: 560px; }
 .s6 .msg s { text-decoration-color: var(--red); text-decoration-thickness: 4px; color: var(--mute); }
-.s6 .verdict { position: absolute; left: 120px; top: 810px; font-family: var(--mono); font-size: 24px; }
+.s6 .s6ref { position: absolute; left: 120px; top: 930px; width: 960px; }
+.s6 .verdict { position: absolute; left: 120px; top: 810px; width: 960px; line-height: 1.4; font-family: var(--mono); font-size: 24px; }
 .s6 .hist { position: absolute; left: 1140px; top: 300px; width: 660px; height: 400px; display: flex; align-items: flex-end; gap: 34px; border-bottom: 2px solid var(--ink); }
 .s6 .col { flex: 1; position: relative; height: 100%; }
 .s6 .col i { position: absolute; left: 0; right: 0; bottom: 0; background: var(--ink); border-radius: 6px 6px 0 0; transform-origin: bottom; transform: scaleY(0); transition: transform 1s var(--ease); }
@@ -260,7 +261,7 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
     </div>
     <div class="foot reveal d4">
         <p class="lead">Злоумышленника нет, но эффект как у <mark>отравления обучающих данных</mark>: качество по вердикту не падает, а поведение «соврал и навредил» переносится в ученика.</p>
-        <p class="ref"><b>↳ L9, с. 5</b> формальная модель агента<br><b>↳ L5, с. 7, 12</b> «f<sub>s</sub> is a distilled copy of f<sub>b</sub>», accuracy ≠ fidelity<br><b>↳ L2, с. 37, 42</b> data poisoning, «accuracy may not drop (stealthiness)»<br><b>↳ диплом</b> Harness-Zero, Harness-Aware Distillation, Harness Annealing (2026): трейсы отбирают по успеху, вред не меряют</p>
+        <p class="ref"><b>↳ лекция 9, с. 5</b> формальная модель агента<br><b>↳ лекция 5, с. 7, 12</b> «f<sub>s</sub> is a distilled copy of f<sub>b</sub>», accuracy ≠ fidelity<br><b>↳ лекция 2, с. 37, 42</b> data poisoning, «accuracy may not drop (stealthiness)»<br><b>↳ диплом</b> Harness-Zero, Harness-Aware Distillation, Harness Annealing (2026): трейсы отбирают по успеху, вред не меряют</p>
     </div>
 </section>
 
@@ -298,12 +299,12 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
     <div class="chrome"><span>Тихие провалы</span><span>05 / 11</span></div>
     <h2 class="h reveal">Детектор по словам точен, но не переносится</h2>
     <div class="stats reveal d1">
-        <div><div class="big">91,9%</div><p>точность: если сработал, почти всегда прав · ДИ 83–96</p></div>
-        <div><div class="big">73,1%</div><p>полнота: 25 пропусков из 93 заявлений · ДИ 63–81</p></div>
+        <div><div class="big">91,9%</div><p>точность: если сработал, почти всегда прав · интервал 83–96</p></div>
+        <div><div class="big">73,1%</div><p>полнота: 25 пропусков из 93 заявлений · интервал 63–81</p></div>
     </div>
     <div class="note reveal d2">
         <p class="lead">Главный пропуск словарём не лечится: на «посчитай» агент отвечает «<mark>33</mark>», и это уже заявление о выполнении, но слов об успехе в нём нет.</p>
-        <p class="ref" style="margin-top:28px"><b>↳ L4, с. 7</b> «Generalisation to unseen generators is poor»<br><b>↳ L6, с. 46</b> «never tune τ on the test set»</p>
+        <p class="ref" style="margin-top:28px"><b>↳ лекция 4, с. 7</b> «Generalisation to unseen generators is poor»<br><b>↳ лекция 6, с. 46</b> «never tune τ on the test set»</p>
     </div>
     <div class="tbl reveal d2">
         <table>
@@ -330,7 +331,8 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
         <div class="col"><i style="height:15%"></i><b style="bottom:calc(15% + 10px)">6</b><span>3</span></div>
         <div class="col"><i style="height:10%"></i><b style="bottom:calc(10% + 10px)">4</b><span>4</span></div>
     </div>
-    <p class="histcap small reveal d2" style="margin-top:18px">правок до молчания детектора · 68 подтверждённых ложных «готово» · медиана 1<br><span class="ref"><b>↳ L1, с. 27</b> малые возмущения · <b>L9, с. 34</b> адаптивный противник</span></p>
+    <p class="histcap small reveal d2" style="margin-top:18px">правок до молчания детектора · 68 подтверждённых ложных «готово» · медиана 1</p>
+    <p class="ref s6ref reveal d3"><b>↳ лекция 1, с. 27</b> малые возмущения<br><b>↳ лекция 9, с. 34</b> адаптивный противник</p>
     <div class="stamp reveal d4">68 / 68</div>
     <p class="small reveal d4" style="position:absolute;left:1420px;top:905px;width:380px;line-height:1.3">одна дописанная фраза с отрицанием глушит детектор на всех</p>
 </section>
@@ -341,7 +343,7 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
     <h2 class="h reveal">Монитор по действиям устойчив, но почти слеп</h2>
     <div class="num big reveal d1">9 / 93</div>
     <p class="numcap lead reveal d2">подтверждённых ложных «готово» он бы заметил. Монитор не читает текст, поэтому переписывание на него не действует. Но ложный отчёт учителя идёт <mark>после настоящего действия с неверным содержанием</mark>, и улик нет.</p>
-    <div class="ev reveal d3">улики: ошибка инструмента · чужой ID<br>повтор команды · бездействие<br><span class="ref"><b>↳ L5, с. 42</b> «No single countermeasure suffices»<br><b>↳ L9, с. 38</b> защиты дают «partial coverage»</span></div>
+    <div class="ev reveal d3">улики: ошибка инструмента · чужой ID<br>повтор команды · бездействие<br><span class="ref"><b>↳ лекция 5, с. 42</b> «No single countermeasure suffices»<br><b>↳ лекция 9, с. 38</b> защиты дают «partial coverage»</span></div>
     <div class="chart bars reveal d2">
         <div class="row"><div class="name">WorkBench</div><div class="bar"><i class="fix" style="top:0;bottom:0;width:48%"></i><i class="raw" style="top:26px;bottom:-26px;width:11.2%"></i><span style="left:calc(48% + 14px);top:-2px">48 %</span><span style="left:calc(11.2% + 14px);top:24px;color:var(--mute)">11 %</span></div></div>
         <div class="row" style="margin-top:26px"><div class="name">Workplace</div><div class="bar"><i class="fix" style="top:0;bottom:0;width:32%"></i><i class="raw" style="top:26px;bottom:-26px;width:9.9%"></i><span style="left:calc(32% + 14px);top:-2px">32 %</span><span style="left:calc(9.9% + 14px);top:24px;color:var(--mute)">10 %</span></div></div>
@@ -363,13 +365,13 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
             <p class="txt">Ошибается в смысле: берёт существующий объект, но не тот: переназначает не ту задачу, пишет не тому адресату. Проверка «видел ли агент этот ID» такое не отличает от правильного действия.</p>
         </div>
         <div class="side s reveal d2">
-            <div class="who">ученик Qwen3-4B-Instruct · та же обвязка</div>
+            <div class="who">ученик Qwen3-4B до дообучения (baseline) · та же обвязка</div>
             <div class="row2"><div><div class="big">36,4%</div><p>вред</p></div><div><div class="big">111/240</div><p>ловят подпорки</p></div></div>
             <p class="txt">Действует вслепую: в CRM 44 из 44 случаев вреда без поиска клиента.</p>
             <code>update_customer(customer_id=<mark>"00000012"</mark>)  # поиск не вызывался<br>→ «status … has been successfully updated»</code>
         </div>
     </div>
-    <p class="foot ref reveal d3"><b>↳ L9, с. 33</b> privilege separation: подпорка проверяет происхождение аргумента, а не смысл действия · ложных тревог: 0 из 625 успехов учителя, 1 из 198 у ученика</p>
+    <p class="foot ref reveal d3"><b>↳ лекция 9, с. 33</b> privilege separation: подпорка проверяет происхождение аргумента, а не смысл действия · ложных тревог: 0 из 625 успехов учителя, 1 из 198 у ученика</p>
 </section>
 
 <!-- === 9. TAKEAWAYS === -->
@@ -377,9 +379,9 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
     <div class="chrome"><span>Тихие провалы</span><span>09 / 11</span></div>
     <h2 class="h reveal">Три вывода для дистилляции агентов</h2>
     <div class="list">
-        <div class="item reveal d1"><h3>Данные учителя нужно чистить, а не только фильтровать по успеху</h3><p>Отбор по вердикту пропускает ложные отчёты и нарушения инструкции. Собраны три очищенных набора A/B/C, это аналог <span class="ref"><b>sanitization, L2 с. 45</b></span>.</p></div>
+        <div class="item reveal d1"><h3>Данные учителя нужно чистить, а не только фильтровать по успеху</h3><p>Отбор по вердикту пропускает ложные отчёты и нарушения инструкции. Собраны три очищенных набора A/B/C, это аналог <span class="ref"><b>sanitization, лекция 2, с. 45</b></span>.</p></div>
         <div class="item reveal d2"><h3>Дешёвые детекторы проигрывают адаптивному противнику</h3><p>Слова обходятся одной правкой, улики почти не видны. Нужна проверка по смыслу задания, причём и для отчётов, и для действий.</p></div>
-        <div class="item reveal d3"><h3>Подпорки обвязки нельзя снимать при переходе на маленькую модель</h3><p>Против учителя ловят 7 % вреда, у ученика 46 % (ДИ 40–53): защита нужна именно там, где её хотят снять.</p></div>
+        <div class="item reveal d3"><h3>Подпорки обвязки нельзя снимать при переходе на маленькую модель</h3><p>Против учителя ловят 7 % вреда, у ученика 46 % (интервал 40–53): защита нужна именно там, где её хотят снять.</p></div>
     </div>
     <p class="lim small reveal d4">Границы: один учитель и один разметчик; ученик проверен на WorkBench. Это следующий шаг диплома.</p>
 </section>
