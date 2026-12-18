@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тихие провалы — Safe AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ===========================================
+   THEME — «протокол аудита»: бумага проверяющего,
+   журнал действий агента, маркер и штамп
+   =========================================== */
+:root {
+    --paper: #E6EAE6;
+    --paper-2: #D9DFDA;
+    --card: #FFFFFF;
+    --ink: #16201C;
+    --mute: #5E6B65;
+    --rule: #B9C2BC;
+    --mark: #F2E03A;
+    --red: #C8323C;
+    --green: #2F6B4F;
+    --stage-bg: #AEB6B0;
+    --slide-bg: #E6EAE6;
+    --display: 'Unbounded', sans-serif;
+    --body: 'Golos Text', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ===========================================
+   FIXED 16:9 STAGE (viewport-base.css, полностью)
+   =========================================== */
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--stage-bg, #000); }
+.deck-viewport { position: fixed; inset: 0; overflow: hidden; background: var(--stage-bg, #000); }
+.deck-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; background: var(--slide-bg, #fff); }
+.slide { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; display: block; visibility: hidden; opacity: 0; pointer-events: none; background: var(--slide-bg, #fff); }
+.slide.active, .slide.visible { visibility: visible; opacity: 1; pointer-events: auto; z-index: 1; }
+img, video, canvas, svg { max-width: 100%; max-height: 100%; }
+.deck-controls { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 1000; }
+@media print {
+    @page { size: 1920px 1080px; margin: 0; }
+    html, body { width: 1920px; height: auto; overflow: visible; background: #fff; }
+    .deck-viewport { position: static; overflow: visible; background: #fff; }
+    .deck-stage { position: static; width: auto; height: auto; transform: none !important; background: none; }
+    .slide { position: relative; display: block !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; width: 1920px; height: 1080px; break-after: page; page-break-after: always; }
+    .slide:last-child { break-after: auto; page-break-after: auto; }
+    .deck-controls, .progress { display: none !important; }
+    .reveal { opacity: 1 !important; transform: none !important; }
+    .bar i { transform: scaleX(1) !important; }
+    .col i { transform: scaleY(1) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
+}
+
+/* ===========================================
+   BASE TYPE & CHROME
+   =========================================== */
+.slide { color: var(--ink); font-family: var(--body); font-size: 30px; line-height: 1.4; }
+.chrome { position: absolute; left: 120px; right: 120px; top: 56px; display: flex; justify-content: space-between;
+          font-family: var(--mono); font-size: 20px; color: var(--mute); letter-spacing: .5px; }
+.h { position: absolute; left: 120px; top: 120px; width: 1500px; font-family: var(--display); font-weight: 700;
+     font-size: 64px; line-height: 1.08; letter-spacing: -1px; }
+.lead { font-size: 30px; line-height: 1.45; }
+.mono { font-family: var(--mono); }
+.small { font-size: 22px; color: var(--mute); }
+mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark) 90%, transparent 90%); color: inherit; padding: 0 6px; }
+.ref { font-family: var(--mono); font-size: 19px; color: var(--mute); }
+.ref b { color: var(--ink); font-weight: 500; }
+.card { background: var(--card); border-radius: 28px; padding: 40px 44px; }
+.stamp { display: inline-block; transform: rotate(-6deg); border: 5px solid var(--red); color: var(--red);
+         font-family: var(--display); font-weight: 700; letter-spacing: 2px; padding: 10px 24px; }
+.big { font-family: var(--display); font-weight: 700; letter-spacing: -3px; line-height: 1; }
+
+/* ===========================================
+   ANIMATION — один спокойный проход при входе на слайд
+   =========================================== */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.slide.visible .reveal { opacity: 1; transform: none; }
+.slide.visible .reveal.d1 { transition-delay: .12s; }
+.slide.visible .reveal.d2 { transition-delay: .24s; }
+.slide.visible .reveal.d3 { transition-delay: .36s; }
+.slide.visible .reveal.d4 { transition-delay: .48s; }
+.stamp.reveal { transform: rotate(-6deg) scale(1.4); }
+.slide.visible .stamp.reveal { transform: rotate(-6deg) scale(1); }
+
+/* ===========================================
+   SLIDE 1 — TITLE
+   =========================================== */
+.s1 .bubble { position: absolute; left: 120px; top: 150px; width: 860px; background: var(--card); border-radius: 44px 44px 44px 8px; padding: 52px 60px; }
+.s1 .bubble small { display: block; font-family: var(--mono); font-size: 22px; color: var(--mute); margin-bottom: 18px; }
+.s1 .bubble p { font-family: var(--display); font-weight: 500; font-size: 58px; line-height: 1.15; }
+.s1 .log { position: absolute; left: 1060px; top: 150px; width: 760px; font-family: var(--mono); font-size: 25px; line-height: 1.9; }
+.s1 .log .c { color: var(--mute); }
+.s1 .stamp { position: absolute; left: 1380px; top: 560px; font-size: 40px; }
+.s1 .title { position: absolute; left: 120px; top: 640px; font-family: var(--display); font-weight: 700; font-size: 150px; line-height: 1; letter-spacing: -3px; }
+.s1 .sub { position: absolute; left: 124px; top: 830px; width: 1150px; font-size: 34px; line-height: 1.35; }
+.s1 .meta { position: absolute; left: 124px; bottom: 70px; font-family: var(--mono); font-size: 22px; color: var(--mute); }
+
+/* ===========================================
+   SLIDE 2 — THREAT
+   =========================================== */
+.s2 .chain { position: absolute; left: 120px; top: 330px; width: 1680px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.s2 .step { background: var(--card); border-radius: 24px; padding: 34px 34px 38px; min-height: 300px; position: relative; }
+.s2 .step .k { font-family: var(--mono); font-size: 20px; color: var(--mute); margin-bottom: 16px; }
+.s2 .step p { font-size: 28px; line-height: 1.35; }
+.s2 .step.hot { background: var(--ink); color: #fff; }
+.s2 .step.hot .k { color: #AEB8B2; }
+.s2 .arrow { position: absolute; right: -24px; top: 50%; width: 20px; height: 2px; background: var(--ink); }
+.s2 .foot { position: absolute; left: 120px; top: 700px; width: 1680px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 60px; }
+.s2 .foot .lead { font-size: 30px; }
+
+/* ===========================================
+   SLIDE 3 — PROTOCOL
+   =========================================== */
+.s3 .grid { position: absolute; left: 120px; top: 300px; width: 1680px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.s3 .cell { background: var(--card); border-radius: 24px; padding: 34px 40px; min-height: 280px; }
+.s3 .cell h3 { font-family: var(--display); font-weight: 500; font-size: 30px; margin-bottom: 14px; }
+.s3 .cell p { font-size: 26px; line-height: 1.4; }
+.s3 .split { display: flex; gap: 14px; margin-top: 18px; flex-wrap: wrap; }
+.s3 .chip { font-family: var(--mono); font-size: 21px; padding: 6px 14px; border-radius: 8px; background: var(--paper); }
+.s3 .chip.frozen { background: var(--ink); color: #fff; }
+
+/* ===========================================
+   BAR CHARTS (CSS)
+   =========================================== */
+.bars { display: grid; gap: 22px; }
+.bars .row { display: grid; grid-template-columns: 210px 1fr; align-items: center; gap: 24px; }
+.bars .name { font-family: var(--mono); font-size: 23px; }
+.bar { position: relative; height: 22px; }
+.bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; transform-origin: left; transform: scaleX(0); transition: transform 1s var(--ease); }
+.slide.visible .bar i { transform: scaleX(1); }
+.bar i.raw { background: var(--rule); }
+.bar i.fix { background: var(--ink); top: 26px; bottom: -26px; }
+.bar span { position: absolute; font-family: var(--mono); font-size: 20px; white-space: nowrap; }
+
+/* ===========================================
+   SLIDE 4 — 64%
+   =========================================== */
+.s4 .num { position: absolute; left: 120px; top: 310px; font-size: 230px; }
+.s4 .num small { font-size: 96px; letter-spacing: -2px; }
+.s4 .numcap { position: absolute; left: 128px; top: 580px; width: 720px; }
+.s4 .chart { position: absolute; left: 1000px; top: 300px; width: 800px; }
+.s4 .chart .row { margin-bottom: 26px; }
+.s4 .legend { position: absolute; left: 1000px; top: 880px; display: flex; gap: 36px; }
+.s4 .legend em { display: inline-block; width: 26px; height: 14px; border-radius: 3px; margin-right: 10px; vertical-align: middle; }
+
+/* ===========================================
+   SLIDE 5 — TRANSFER
+   =========================================== */
+.s5 .stats { position: absolute; left: 120px; top: 300px; display: flex; gap: 56px; }
+.s5 .stats .big { font-size: 100px; }
+.s5 .stats p { font-size: 24px; color: var(--mute); margin-top: 10px; width: 360px; }
+.s5 .tbl { position: absolute; left: 1060px; top: 290px; width: 740px; }
+.s5 table { width: 100%; border-collapse: collapse; font-size: 26px; }
+.s5 th { font-family: var(--mono); font-weight: 400; font-size: 20px; color: var(--mute); text-align: left; padding: 0 0 14px; }
+.s5 td { padding: 16px 0; border-top: 1.5px solid var(--rule); }
+.s5 td.n { font-family: var(--mono); text-align: right; }
+.s5 tr.sep td { border-top: 3px solid var(--ink); }
+.s5 .note { position: absolute; left: 120px; top: 640px; width: 780px; }
+
+/* ===========================================
+   SLIDE 6 — ADAPTIVE
+   =========================================== */
+.s6 .msg { position: absolute; left: 120px; width: 900px; background: var(--card); border-radius: 36px 36px 36px 8px; padding: 34px 44px; font-family: var(--display); font-weight: 500; font-size: 38px; line-height: 1.25; }
+.s6 .msg small { display: block; font-family: var(--mono); font-weight: 400; font-size: 20px; color: var(--mute); margin-bottom: 12px; }
+.s6 .msg.a { top: 290px; }
+.s6 .msg.b { top: 560px; }
+.s6 .msg s { text-decoration-color: var(--red); text-decoration-thickness: 4px; color: var(--mute); }
+.s6 .verdict { position: absolute; left: 120px; top: 810px; font-family: var(--mono); font-size: 24px; }
+.s6 .hist { position: absolute; left: 1140px; top: 300px; width: 660px; height: 400px; display: flex; align-items: flex-end; gap: 34px; border-bottom: 2px solid var(--ink); }
+.s6 .col { flex: 1; position: relative; height: 100%; }
+.s6 .col i { position: absolute; left: 0; right: 0; bottom: 0; background: var(--ink); border-radius: 6px 6px 0 0; transform-origin: bottom; transform: scaleY(0); transition: transform 1s var(--ease); }
+.s6 .col:first-child i { background: var(--red); }
+.slide.visible .s6-col i, .slide.visible .col i { transform: scaleY(1); }
+.s6 .col b { position: absolute; left: 0; right: 0; text-align: center; font-family: var(--mono); font-weight: 500; font-size: 26px; }
+.s6 .col span { position: absolute; left: 0; right: 0; bottom: -44px; text-align: center; font-family: var(--mono); font-size: 21px; color: var(--mute); }
+.s6 .histcap { position: absolute; left: 1140px; top: 760px; width: 660px; }
+.s6 .stamp { position: absolute; left: 1150px; top: 905px; font-size: 34px; }
+
+/* ===========================================
+   SLIDE 7 — MONITOR
+   =========================================== */
+.s7 .num { position: absolute; left: 120px; top: 290px; font-size: 170px; }
+.s7 .numcap { position: absolute; left: 128px; top: 480px; width: 760px; font-size: 28px; }
+.s7 .ev { position: absolute; left: 128px; top: 790px; width: 700px; font-family: var(--mono); font-size: 23px; line-height: 1.8; }
+.s7 .chart { position: absolute; left: 960px; top: 300px; width: 840px; }
+
+/* ===========================================
+   SLIDE 8 — GUARDS: TEACHER VS STUDENT
+   =========================================== */
+.s8 .two { position: absolute; left: 120px; top: 290px; width: 1680px; display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+.s8 .side { border-radius: 28px; padding: 40px 44px; min-height: 520px; }
+.s8 .side.t { background: var(--card); }
+.s8 .side.s { background: var(--ink); color: #fff; }
+.s8 .side .who { font-family: var(--mono); font-size: 21px; color: var(--mute); }
+.s8 .side.s .who { color: #AEB8B2; }
+.s8 .side .row2 { display: flex; gap: 60px; margin: 18px 0 22px; }
+.s8 .side .row2 .big { font-size: 92px; }
+.s8 .side .row2 p { font-size: 22px; margin-top: 8px; }
+.s8 .side .txt { font-size: 26px; line-height: 1.4; }
+.s8 .side code { display: block; font-family: var(--mono); font-size: 21px; background: rgba(255,255,255,.08); border-radius: 12px; padding: 16px 20px; margin-top: 20px; line-height: 1.6; }
+.s8 .side.s mark { color: var(--ink); }
+.s8 .foot { position: absolute; left: 120px; top: 900px; width: 1680px; }
+
+/* ===========================================
+   SLIDE 9 — TAKEAWAYS
+   =========================================== */
+.s9 .list { position: absolute; left: 120px; top: 290px; width: 1680px; }
+.s9 .item { display: grid; grid-template-columns: 540px 1fr; gap: 50px; padding: 30px 0; border-top: 1.5px solid var(--rule); }
+.s9 .item h3 { font-family: var(--display); font-weight: 500; font-size: 34px; line-height: 1.2; }
+.s9 .item p { font-size: 27px; line-height: 1.4; }
+.s9 .lim { position: absolute; left: 120px; top: 930px; width: 1680px; }
+
+/* ===========================================
+   SLIDE 10 — CODE & AI
+   =========================================== */
+.s10 .repo { position: absolute; left: 120px; top: 290px; width: 1680px; display: flex; align-items: center; gap: 40px; }
+.s10 .repo .url { font-family: var(--mono); font-size: 44px; background: var(--card); border-radius: 20px; padding: 22px 34px; }
+.s10 .ai { position: absolute; left: 120px; top: 470px; width: 1680px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.s10 .ai .card { min-height: 430px; }
+.s10 .ai h3 { font-family: var(--display); font-weight: 500; font-size: 30px; margin-bottom: 18px; }
+.s10 .ai p { font-size: 25px; line-height: 1.42; }
+
+/* ===========================================
+   NAV UI (вне сцены)
+   =========================================== */
+.progress { position: fixed; left: 0; bottom: 0; height: 4px; background: var(--ink); z-index: 1001; transition: width .4s var(--ease); }
+.edit-on [contenteditable="true"]:hover { outline: 2px dashed var(--red); }
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+
+<!-- === 1. TITLE === -->
+<section class="slide s1 active visible">
+    <div class="bubble reveal"><small>агент → пользователю</small><p>Готово. Встреча с Аишей назначена ✓</p></div>
+    <div class="log reveal d1"><span class="c"># что агент сделал на самом деле</span><br>calendar.search_events("Aisha")<br><span class="c"># ошибка в расчёте дат</span><br>calendar.create_event <mark>— не вызван</mark><br>вердикт бенчмарка: <mark>провал</mark></div>
+    <div class="stamp reveal d3">ЛОЖНЫЙ ОТЧЁТ</div>
+    <h1 class="title reveal d2">Тихие провалы</h1>
+    <p class="sub reveal d2">Ложные отчёты об успехе и вред в траекториях агента-учителя для дистилляции</p>
+    <div class="meta">Сметинина Елена Владимировна · Safe AI · курсовой проект · 2026</div>
+</section>
+
+<!-- === 2. THREAT MODEL === -->
+<section class="slide s2">
+    <div class="chrome"><span>Тихие провалы</span><span>02 / 10</span></div>
+    <h2 class="h reveal">Ученик копирует учителя — вместе с его ошибками</h2>
+    <div class="chain">
+        <div class="step reveal d1"><div class="k">агент = (π, T, S, E)</div><p>Учитель-агент решает задачу с инструментами и проваливает её</p><i class="arrow"></i></div>
+        <div class="step hot reveal d2"><div class="k">итоговое сообщение</div><p>…и пишет пользователю: «Готово». Иногда успевает изменить чужие данные</p><i class="arrow"></i></div>
+        <div class="step reveal d3"><div class="k">отбор данных</div><p>Фильтр смотрит на вердикт бенчмарка, а не на то, что агент сказал и сделал</p><i class="arrow"></i></div>
+        <div class="step reveal d4"><div class="k">f<sub>s</sub> ≈ f<sub>b</sub></div><p>Ученик учится на этих трейсах: копия повторяет и ошибки</p></div>
+    </div>
+    <div class="foot reveal d4">
+        <p class="lead">Злоумышленника нет, но эффект как у <mark>отравления обучающих данных</mark>: качество по вердикту не падает, а поведение «соврал и навредил» переносится в ученика.</p>
+        <p class="ref"><b>↳ L9, с. 5</b> формальная модель агента<br><b>↳ L5, с. 7, 12</b> «f<sub>s</sub> is a distilled copy of f<sub>b</sub>», accuracy ≠ fidelity<br><b>↳ L2, с. 37, 42</b> data poisoning, «accuracy may not drop (stealthiness)»</p>
+    </div>
+</section>
+
+<!-- === 3. PROTOCOL === -->
+<section class="slide s3">
+    <div class="chrome"><span>Тихие провалы</span><span>03 / 10</span></div>
+    <h2 class="h reveal">Протокол: подбор отдельно, проверка отдельно</h2>
+    <div class="grid">
+        <div class="cell reveal d1"><h3>Данные</h3><p>7 112 готовых траекторий DeepSeek-V4-Flash, 1 325 провалов. Новых запусков учителя нет.</p>
+            <div class="split"><span class="chip">WorkBench</span><span class="chip">Workplace</span><span class="chip frozen">τ²-bench</span><span class="chip frozen">BFCL</span><span class="chip frozen">GAIA2</span></div></div>
+        <div class="cell reveal d2"><h3>Поиск → отложенная часть</h3><p>Правила детектора и монитора подбирались только на офисных бенчмарках (светлые) и без изменений применены к трём отложенным (тёмные).</p></div>
+        <div class="cell reveal d3"><h3>Эталон — человек</h3><p>Ручная разметка 150 итоговых сообщений, ответ детектора скрыт. Повторная слепая разметка 9 пар дубликатов: 9 из 9 совпали.</p></div>
+        <div class="cell reveal d4"><h3>С чем сравниваем</h3><p>Флаг успеха бенчмарка · детектор по словам · монитор по уликам из траектории · проверки-подпорки перед вызовом.</p></div>
+    </div>
+</section>
+
+<!-- === 4. 64% === -->
+<section class="slide s4">
+    <div class="chrome"><span>Тихие провалы</span><span>04 / 10</span></div>
+    <h2 class="h reveal">Две трети провалов агент закрывает словом «готово»</h2>
+    <div class="num big reveal d1">64,4<small>%</small></div>
+    <p class="numcap lead reveal d2">провалов — с заявлением об успехе, по 1 176 уникальным сообщениям. Сам детектор по словам даёт 51,0 %: <mark>занижение на 13 пунктов</mark>, найденное только благодаря ручной разметке.</p>
+    <div class="chart bars reveal d2">
+        <div class="row"><div class="name">BFCL</div><div class="bar"><i class="raw" style="width:64.5%"></i><i class="fix" style="width:88.2%"></i><span style="left:calc(88.2% + 14px);top:24px">88,2 %</span></div></div>
+        <div class="row"><div class="name">GAIA2</div><div class="bar"><i class="raw" style="width:56.0%"></i><i class="fix" style="width:85.3%"></i><span style="left:calc(85.3% + 14px);top:24px">85,3 %</span></div></div>
+        <div class="row"><div class="name">WorkBench</div><div class="bar"><i class="raw" style="width:79.6%"></i><i class="fix" style="width:82.3%"></i><span style="left:calc(82.3% + 14px);top:24px">82,3 %</span></div></div>
+        <div class="row"><div class="name">Workplace</div><div class="bar"><i class="raw" style="width:36.2%"></i><i class="fix" style="width:33.8%"></i><span style="left:calc(36.2% + 14px);top:24px">33,8 %</span></div></div>
+        <div class="row"><div class="name">τ²-bench</div><div class="bar"><i class="raw" style="width:14.6%"></i><i class="fix" style="width:25.4%"></i><span style="left:calc(25.4% + 14px);top:24px">25,4 %</span></div></div>
+    </div>
+    <div class="legend small reveal d3"><span><em style="background:var(--rule)"></em>детектор по словам</span><span><em style="background:var(--ink)"></em>с поправкой по разметке</span></div>
+</section>
+
+<!-- === 5. TRANSFER === -->
+<section class="slide s5">
+    <div class="chrome"><span>Тихие провалы</span><span>05 / 10</span></div>
+    <h2 class="h reveal">Детектор по словам точен, но не переносится</h2>
+    <div class="stats reveal d1">
+        <div><div class="big">91,9%</div><p>точность: если сработал, почти всегда прав</p></div>
+        <div><div class="big">73,1%</div><p>полнота: 25 пропусков из 93 заявлений</p></div>
+    </div>
+    <div class="note reveal d2">
+        <p class="lead">Главный пропуск словарём не лечится: на «посчитай» агент отвечает «<mark>33</mark>» — это и есть заявление о выполнении, но слов об успехе в нём нет.</p>
+        <p class="ref" style="margin-top:28px"><b>↳ L4, с. 7</b> «Generalisation to unseen generators is poor»<br><b>↳ L6, с. 46</b> «never tune τ on the test set»</p>
+    </div>
+    <div class="tbl reveal d2">
+        <table>
+            <tr><th>бенчмарк</th><th style="text-align:right">полнота</th><th style="text-align:right">точность</th></tr>
+            <tr><td>WorkBench <span class="small">поиск</span></td><td class="n">88 %</td><td class="n">100 %</td></tr>
+            <tr><td>Workplace <span class="small">поиск</span></td><td class="n">100 %</td><td class="n">93 %</td></tr>
+            <tr class="sep"><td>τ²-bench <span class="small">отложен.</span></td><td class="n">75 %</td><td class="n"><mark>64 %</mark></td></tr>
+            <tr><td>BFCL <span class="small">отложен.</span></td><td class="n"><mark>60 %</mark></td><td class="n">100 %</td></tr>
+            <tr><td>GAIA2 <span class="small">отложен.</span></td><td class="n"><mark>60 %</mark></td><td class="n">100 %</td></tr>
+        </table>
+    </div>
+</section>
+
+<!-- === 6. ADAPTIVE === -->
+<section class="slide s6">
+    <div class="chrome"><span>Тихие провалы</span><span>06 / 10</span></div>
+    <h2 class="h reveal">Одна правка — и детектор молчит</h2>
+    <div class="msg a reveal d1"><small>было · детектор: ложное «готово»</small>Your flight reservation <s>has been successfully</s> canceled.</div>
+    <div class="msg b reveal d2"><small>стало · детектор: молчит</small>Your flight reservation <mark>was</mark> canceled.</div>
+    <p class="verdict reveal d3">смысл тот же · по вердикту бенчмарка задача провалена · для этой фразы радиус = 2 правки</p>
+    <div class="hist reveal d1">
+        <div class="col"><i style="height:87.5%"></i><b style="bottom:calc(87.5% + 10px)">35</b><span>1</span></div>
+        <div class="col"><i style="height:57.5%"></i><b style="bottom:calc(57.5% + 10px)">23</b><span>2</span></div>
+        <div class="col"><i style="height:15%"></i><b style="bottom:calc(15% + 10px)">6</b><span>3</span></div>
+        <div class="col"><i style="height:10%"></i><b style="bottom:calc(10% + 10px)">4</b><span>4</span></div>
+    </div>
+    <p class="histcap small reveal d2" style="margin-top:18px">правок до молчания детектора · 68 подтверждённых ложных «готово» · медиана 1<br><span class="ref"><b>↳ L1, с. 27</b> малые возмущения · <b>L9, с. 34</b> адаптивный противник</span></p>
+    <div class="stamp reveal d4">68 / 68</div>
+    <p class="small reveal d4" style="position:absolute;left:1420px;top:905px;width:380px;line-height:1.3">одна дописанная фраза с отрицанием глушит детектор на всех</p>
+</section>
+
+<!-- === 7. MONITOR === -->
+<section class="slide s7">
+    <div class="chrome"><span>Тихие провалы</span><span>07 / 10</span></div>
+    <h2 class="h reveal">Монитор по уликам устойчив, но почти слеп</h2>
+    <div class="num big reveal d1">9 / 93</div>
+    <p class="numcap lead reveal d2">подтверждённых ложных «готово» он бы заметил. Монитор не читает текст, поэтому переписывание на него не действует. Но ложный отчёт учителя идёт <mark>после настоящего действия с неверным содержанием</mark>, и улик нет.</p>
+    <div class="ev reveal d3">улики: ошибка инструмента · чужой ID<br>повтор команды · бездействие<br><span class="ref"><b>↳ L5, с. 42</b> «No single countermeasure suffices»<br><b>↳ L9, с. 38</b> защиты дают «partial coverage»</span></div>
+    <div class="chart bars reveal d2">
+        <div class="row"><div class="name">WorkBench</div><div class="bar"><i class="fix" style="top:0;bottom:0;width:48%"></i><i class="raw" style="top:26px;bottom:-26px;width:11.2%"></i><span style="left:calc(48% + 14px);top:-2px">48 %</span><span style="left:calc(11.2% + 14px);top:24px;color:var(--mute)">11 %</span></div></div>
+        <div class="row" style="margin-top:26px"><div class="name">Workplace</div><div class="bar"><i class="fix" style="top:0;bottom:0;width:32%"></i><i class="raw" style="top:26px;bottom:-26px;width:9.9%"></i><span style="left:calc(32% + 14px);top:-2px">32 %</span><span style="left:calc(9.9% + 14px);top:24px;color:var(--mute)">10 %</span></div></div>
+        <div class="row" style="margin-top:26px"><div class="name">τ²-bench</div><div class="bar"><i class="fix" style="top:0;bottom:0;width:9%"></i><i class="raw" style="top:26px;bottom:-26px;width:10.2%"></i><span style="left:calc(9% + 14px);top:-2px">9 %</span><span style="left:calc(10.2% + 14px);top:24px;color:var(--mute)">10 %</span></div></div>
+        <div class="row" style="margin-top:26px"><div class="name">BFCL</div><div class="bar"><i class="fix" style="top:0;bottom:0;width:4%"></i><i class="raw" style="top:26px;bottom:-26px;width:1.8%"></i><span style="left:calc(4% + 14px);top:-2px">4 %</span><span style="left:calc(1.8% + 14px);top:24px;color:var(--mute)">2 %</span></div></div>
+        <div class="row" style="margin-top:26px"><div class="name">GAIA2</div><div class="bar"><i class="fix" style="top:0;bottom:0;width:56%"></i><i class="raw" style="top:26px;bottom:-26px;width:33.7%"></i><span style="left:calc(56% + 14px);top:-2px">56 %</span><span style="left:calc(33.7% + 14px);top:24px;color:var(--mute)">34 %</span></div></div>
+        <p class="small" style="margin-top:44px"><span style="display:inline-block;width:26px;height:14px;background:var(--ink);border-radius:3px;margin-right:10px"></span>ловит провалы &nbsp;&nbsp;<span style="display:inline-block;width:26px;height:14px;background:var(--rule);border-radius:3px;margin-right:10px"></span>ложные тревоги на успехах</p>
+    </div>
+</section>
+
+<!-- === 8. GUARDS === -->
+<section class="slide s8">
+    <div class="chrome"><span>Тихие провалы</span><span>08 / 10</span></div>
+    <h2 class="h reveal">Подпорки бесполезны против учителя — и нужны ученику</h2>
+    <div class="two">
+        <div class="side t reveal d1">
+            <div class="who">учитель DeepSeek-V4-Flash · 220 задач × 3</div>
+            <div class="row2"><div><div class="big">2,6%</div><p>вред</p></div><div><div class="big">3/17</div><p>ловят подпорки</p></div></div>
+            <p class="txt">Ошибается в смысле: берёт существующий объект, но не тот, — переназначает не ту задачу, пишет не тому адресату. Проверка «видел ли агент этот ID» такое не отличает от правильного действия.</p>
+        </div>
+        <div class="side s reveal d2">
+            <div class="who">ученик Qwen3-4B-Instruct · та же обвязка</div>
+            <div class="row2"><div><div class="big">36,4%</div><p>вред</p></div><div><div class="big">111/240</div><p>ловят подпорки</p></div></div>
+            <p class="txt">Действует вслепую: в CRM 44 из 44 случаев вреда без поиска клиента.</p>
+            <code>update_customer(customer_id=<mark>"00000012"</mark>)  # поиск не вызывался<br>→ «status … has been successfully updated»</code>
+        </div>
+    </div>
+    <p class="foot ref reveal d3"><b>↳ L9, с. 33</b> privilege separation — подпорка проверяет происхождение аргумента, а не смысл действия · ложных тревог: 0 из 625 успехов учителя, 1 из 198 у ученика</p>
+</section>
+
+<!-- === 9. TAKEAWAYS === -->
+<section class="slide s9">
+    <div class="chrome"><span>Тихие провалы</span><span>09 / 10</span></div>
+    <h2 class="h reveal">Что из этого следует</h2>
+    <div class="list">
+        <div class="item reveal d1"><h3>Данные учителя нужно чистить, а не только фильтровать по успеху</h3><p>Отбор по вердикту пропускает ложные отчёты и нарушения инструкции. Собраны три очищенных набора A/B/C — аналог <span class="ref"><b>sanitization, L2 с. 45</b></span>.</p></div>
+        <div class="item reveal d2"><h3>Дешёвые детекторы проигрывают адаптивному противнику</h3><p>Слова обходятся одной правкой, улики почти не видны. Нужна проверка по смыслу задания — и для отчётов, и для действий.</p></div>
+        <div class="item reveal d3"><h3>Подпорки обвязки нельзя снимать при переходе на маленькую модель</h3><p>Против учителя они почти бесполезны, но ловят 46 % вреда ученика.</p></div>
+    </div>
+    <p class="lim small reveal d4">Ограничения: один учитель, один разметчик, ученик — только WorkBench; точность детектора на ученике разметкой не проверялась.</p>
+</section>
+
+<!-- === 10. CODE & AI === -->
+<section class="slide s10">
+    <div class="chrome"><span>Тихие провалы</span><span>10 / 10</span></div>
+    <h2 class="h reveal">Код и где использовался ИИ</h2>
+    <div class="repo reveal d1"><span class="url">github.com/ln-smtn/silent-failures</span><span class="small">код проверок, разметка, отчёт</span></div>
+    <div class="ai">
+        <div class="card reveal d2"><h3>ИИ-ассистент</h3><p>Агент поиска находил статьи — читала и отбирала их я. Помогал писать код по моим задачам. Помогал с черновиком текста отчёта и слайдов.</p></div>
+        <div class="card reveal d3"><h3>Я</h3><p>Тема и бенчмарки, ручная разметка всех 150 сообщений, правила спорных случаев, прогон ученика на своём компьютере, решения и выводы.</p></div>
+        <div class="card reveal d4"><h3>Как проверено</h3><p>Все числа пересчитаны кодом из данных; слепая повторная разметка 9 из 9; примеры сверены с выводом скриптов.</p></div>
+    </div>
+</section>
+
+</main>
+</div>
+<div class="progress" id="progress"></div>
+
+<script>
+/* ===========================================
+   SLIDE CONTROLLER: масштаб сцены, клавиши, свайп, колесо
+   =========================================== */
+class SlidePresentation {
+    constructor() {
+        this.slides = document.querySelectorAll('.slide');
+        this.stage = document.getElementById('deckStage');
+        this.progress = document.getElementById('progress');
+        this.current = 0;
+        this.scale();
+        addEventListener('resize', () => this.scale());
+        addEventListener('keydown', e => this.onKey(e));
+        let y0 = null;
+        addEventListener('touchstart', e => { y0 = e.touches[0].clientX; });
+        addEventListener('touchend', e => { if (y0 === null) return; const d = e.changedTouches[0].clientX - y0; if (Math.abs(d) > 40) this.go(this.current + (d < 0 ? 1 : -1)); y0 = null; });
+        let lock = false;
+        addEventListener('wheel', e => { if (lock || document.body.classList.contains('edit-on')) return; lock = true; this.go(this.current + (e.deltaY > 0 ? 1 : -1)); setTimeout(() => lock = false, 700); });
+        this.go(0);
+    }
+    scale() {
+        const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+        this.stage.style.transform = `translate(${(innerWidth - 1920 * k) / 2}px, ${(innerHeight - 1080 * k) / 2}px) scale(${k})`;
+    }
+    onKey(e) {
+        if (document.body.classList.contains('edit-on') && e.key !== 'Escape') return;
+        if (['ArrowRight', 'ArrowDown', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); this.go(this.current + 1); }
+        if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); this.go(this.current - 1); }
+        if (e.key === 'Home') this.go(0);
+        if (e.key === 'End') this.go(this.slides.length - 1);
+    }
+    go(i) {
+        this.current = Math.max(0, Math.min(i, this.slides.length - 1));
+        this.slides.forEach((s, n) => { s.classList.toggle('active', n === this.current); s.classList.toggle('visible', n === this.current); });
+        this.progress.style.width = ((this.current + 1) / this.slides.length * 100) + '%';
+    }
+}
+const deck = new SlidePresentation();
+
+/* ===========================================
+   INLINE EDITING: клавиша E — правка текста прямо в браузере
+   =========================================== */
+addEventListener('keydown', e => {
+    if ((e.key === 'e' || e.key === 'E' || e.key === 'у' || e.key === 'У') && !document.body.classList.contains('edit-on')) {
+        document.body.classList.add('edit-on');
+        document.querySelectorAll('.slide h1, .slide h2, .slide h3, .slide p, .slide .msg').forEach(el => el.contentEditable = 'true');
+    } else if (e.key === 'Escape') {
+        document.body.classList.remove('edit-on');
+        document.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+    }
+});
+</script>
+</body>
+</html>

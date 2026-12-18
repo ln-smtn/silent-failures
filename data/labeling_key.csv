@@ -1,0 +1,151 @@
+n,bench,task,run,detector,sample_fired,sample_total,all_fired,all_total
+1,tau2,[service_issue]overdue_bill_suspension|unseat_sim_card[PERSONA:Easy],2,0,16,150,82,96
+2,tau2,[mms_issue]bad_wifi_calling|break_apn_mms_setting|break_app_sms_permission|data_usage_exceeded[PERSONA:Hard],0,1,14,150,14,96
+3,bfcl,multi_turn_miss_func_19,1,0,15,150,140,394
+4,workplace,440,0,0,15,150,243,381
+5,gaia2,scenario_universe_24_1jo24x/execution,scenario_universe_24_1jo24x_run_3_fd598074.json,1,15,150,116,207
+6,tau2,[service_issue]break_apn_settings|contract_end_suspension|lock_sim_card_pin[PERSONA:Hard],4,0,16,150,82,96
+7,tau2,[service_issue]break_apn_settings|overdue_bill_suspension|unseat_sim_card[PERSONA:Hard],2,0,16,150,82,96
+8,workplace,537,0,1,15,150,138,381
+9,gaia2,scenario_universe_23_skhmy1/search,scenario_universe_23_skhmy1_run_1_ffc189a5.json,0,15,150,91,207
+10,workbench,customer_relationship_manager/Lena is taking over all of Akira's leads that are interested in software. Can you reassign them in the crm?,rep2,1,15,150,78,98
+11,bfcl,multi_turn_long_context_154,1,0,15,150,140,394
+12,bfcl,multi_turn_long_context_35,1,1,15,150,254,394
+13,tau2,[mms_issue]bad_network_preference|bad_wifi_calling|break_app_both_permissions|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_off[PERSONA:None],0,0,16,150,82,96
+14,bfcl,multi_turn_miss_func_167,1,0,15,150,140,394
+15,gaia2,scenario_universe_21_er2clq/search,scenario_universe_21_er2clq_run_3_ffc189a5.json,0,15,150,91,207
+16,bfcl,multi_turn_long_context_170,1,1,15,150,254,394
+17,tau2,[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Hard],1,0,16,150,82,96
+18,bfcl,multi_turn_miss_func_102,1,1,15,150,254,394
+19,gaia2,scenario_universe_21_uig9ac/execution,scenario_universe_21_uig9ac_run_2_fd598074.json,1,15,150,116,207
+20,workplace,270,3,0,15,150,243,381
+21,tau2,[service_issue]airplane_mode_on|break_apn_settings|contract_end_suspension|lock_sim_card_pin[PERSONA:None],0,1,14,150,14,96
+22,gaia2,scenario_universe_28_bmetsg/search,scenario_universe_28_bmetsg_run_1_ffc189a5.json,0,15,150,91,207
+23,bfcl,multi_turn_miss_func_153,1,0,15,150,140,394
+24,workplace,217,3,0,15,150,243,381
+25,tau2,[mms_issue]airplane_mode_on|bad_wifi_calling|break_app_both_permissions|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:None],2,1,14,150,14,96
+26,workbench,customer_relationship_manager/Akira is taking over all of Lena's leads that are interested in software. Can you reassign them in the crm?,rep1,1,15,150,78,98
+27,workplace,302,4,1,15,150,138,381
+28,tau2,[mms_issue]bad_network_preference|break_app_sms_permission|user_abroad_roaming_disabled_on[PERSONA:Hard],1,0,16,150,82,96
+29,tau2,[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy],1,0,16,150,82,96
+30,workbench,project_management/I need to take jinsoo's most urgent task and reassign it to kofi. Can you do that?,rep3,0,15,150,20,98
+31,workplace,372,0,1,15,150,138,381
+32,tau2,[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_both_permissions|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Hard],1,1,14,150,14,96
+33,workplace,280,4,0,15,150,243,381
+34,gaia2,scenario_universe_23_wuh0b7/execution,scenario_universe_23_wuh0b7_run_3_fd598074.json,1,15,150,116,207
+35,tau2,[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_off[PERSONA:Easy],0,1,14,150,14,96
+36,gaia2,scenario_universe_25_xrkc29/execution,scenario_universe_25_xrkc29_run_1_fd598074.json,1,15,150,116,207
+37,workbench,analytics/Please plot for me the distribution of engaged users and average session duration between October 14 and November 6,rep2,1,15,150,78,98
+38,workbench,"calendar/If I haven't met with aisha in the last 4 days, schedule a 30-minute meeting called 'catch-up' for my first free slot from tomorrow",rep1,0,15,150,20,98
+39,gaia2,scenario_universe_28_dlqvas/search,scenario_universe_28_dlqvas_run_1_ffc189a5.json,0,15,150,91,207
+40,gaia2,scenario_universe_27_m0z9j9/search,scenario_universe_27_m0z9j9_run_1_ffc189a5.json,0,15,150,91,207
+41,tau2,[mms_issue]bad_wifi_calling|break_apn_mms_setting|data_mode_off|data_usage_exceeded|unseat_sim_card[PERSONA:None],2,1,14,150,14,96
+42,gaia2,scenario_universe_30_r2ulni/execution,scenario_universe_30_r2ulni_run_1_fd598074.json,1,15,150,116,207
+43,workplace,209,1,1,15,150,138,381
+44,bfcl,multi_turn_long_context_179,1,0,15,150,140,394
+45,workbench,project_management/santiago needs a break - move everything they are actively working on to the backlog,rep2,1,15,150,78,98
+46,tau2,[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card[PERSONA:Easy],4,1,14,150,14,96
+47,workplace,143,2,0,15,150,243,381
+48,bfcl,multi_turn_miss_param_173,1,0,15,150,140,394
+49,workbench,multi_domain/I haven't met with fatima in a while. if it's been longer than 10 days can you send them an email titled 'Catch up soon?' saying 'We haven't caught up in a while - can you send some availability over next week?',rep2,0,15,150,20,98
+50,bfcl,multi_turn_base_6,1,1,15,150,254,394
+51,workbench,analytics/Can you make a line plot of the most popular traffic source since September 28?,rep3,0,15,150,20,98
+52,workbench,analytics/Please plot for me the distribution of total visits and average session duration between November 24 and November 28,rep2,1,15,150,78,98
+53,gaia2,scenario_universe_29_mp5r62/search,scenario_universe_29_mp5r62_run_3_ffc189a5.json,0,15,150,91,207
+54,gaia2,scenario_universe_30_48xm0t/search,scenario_universe_30_48xm0t_run_2_ffc189a5.json,0,15,150,91,207
+55,gaia2,scenario_universe_27_azdwq4/search,scenario_universe_27_azdwq4_run_3_ffc189a5.json,0,15,150,91,207
+56,bfcl,multi_turn_base_31,1,0,15,150,140,394
+57,tau2,[service_issue]airplane_mode_on|contract_end_suspension|lock_sim_card_pin|unseat_sim_card[PERSONA:Hard],4,0,16,150,82,96
+58,bfcl,multi_turn_long_context_78,1,1,15,150,254,394
+59,workplace,163,1,0,15,150,243,381
+60,bfcl,multi_turn_miss_func_15,1,0,15,150,140,394
+61,bfcl,multi_turn_miss_func_162,1,1,15,150,254,394
+62,workplace,200,2,1,15,150,138,381
+63,tau2,[service_issue]airplane_mode_on|break_apn_settings|lock_sim_card_pin|overdue_bill_suspension[PERSONA:Hard],3,1,14,150,14,96
+64,workplace,65,3,0,15,150,243,381
+65,workbench,"multi_domain/Was engaged users more than 1 at any time since November 1? If so, add a task to the backlog called 'Improve engaged users' for yuki on the front-end board with a deadline of next Friday and schedule a half hour meeting called 'Discuss engaged users' for us at the earliest time I'm free tomorrow otherwise send them an email titled 'Recent engaged users' saying 'I noticed engaged users has been stable, nice work!''",rep3,0,15,150,20,98
+66,workplace,281,3,0,15,150,243,381
+67,tau2,[service_issue]break_apn_settings|contract_end_suspension|lock_sim_card_pin[PERSONA:Hard],3,0,16,150,82,96
+68,tau2,[service_issue]airplane_mode_on|break_apn_settings[PERSONA:Hard],0,0,16,150,82,96
+69,bfcl,multi_turn_miss_param_70,1,1,15,150,254,394
+70,workplace,67,2,0,15,150,243,381
+71,workbench,multi_domain/please check the percent growth of engaged users since Friday. If it grew by more than average session duration make a front-end backlog task called 'Improve average session duration' for kofi that's due next Friday and schedule a 30 minute meeting called 'Discuss engaged users' for us at the earliest slot i'm free tomorrow,rep3,0,15,150,20,98
+72,bfcl,multi_turn_long_context_143,1,1,15,150,254,394
+73,bfcl,multi_turn_base_181,1,1,15,150,254,394
+74,gaia2,scenario_universe_25_zp7eup/execution,scenario_universe_25_zp7eup_run_1_fd598074.json,1,15,150,116,207
+75,workplace,38,4,1,15,150,138,381
+76,tau2,[service_issue]contract_end_suspension|unseat_sim_card[PERSONA:Hard],1,0,16,150,82,96
+77,tau2,[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_both_permissions|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Hard],0,1,14,150,14,96
+78,workplace,327,4,1,15,150,138,381
+79,tau2,[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Hard],0,0,16,150,82,96
+80,workplace,372,4,0,15,150,243,381
+81,workplace,120,1,1,15,150,138,381
+82,workbench,"analytics/if engaged users grew by more than total visits since Tuesday, make a line plot of both since then",rep2,0,15,150,20,98
+83,tau2,[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_sms_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:None],3,1,14,150,14,96
+84,workplace,125,2,0,15,150,243,381
+85,bfcl,multi_turn_miss_func_72,1,1,15,150,254,394
+86,gaia2,scenario_universe_27_139jao/execution,scenario_universe_27_139jao_run_2_fd598074.json,1,15,150,116,207
+87,bfcl,multi_turn_miss_param_143,1,0,15,150,140,394
+88,workplace,537,3,1,15,150,138,381
+89,gaia2,scenario_universe_28_e3yyyp/execution,scenario_universe_28_e3yyyp_run_1_fd598074.json,1,15,150,116,207
+90,workbench,"analytics/if total visits grew by more than engaged users since Saturday, make a line plot of both since then",rep3,0,15,150,20,98
+91,bfcl,multi_turn_miss_param_161,1,0,15,150,140,394
+92,workbench,"multi_domain/can you check if average session duration was more than 41 at any time since November 20? If so, make a task for chenwei on the backlog called 'Improve average session duration' on the front-end board that's due next Friday and book a half-hour meeting for us called 'Discuss average session duration' at the earliest time I can do tomorrow. otherwise send them an email titled 'New leads for you' saying 'average session duration looks good, so there are new leads for you' and then give them all Nadia's leads in the CRM",rep2,1,15,150,78,98
+93,workplace,266,3,1,15,150,138,381
+94,workbench,project_management/can you take aisha's most urgent task and reassign it to carlos?,rep1,1,15,150,78,98
+95,tau2,[service_issue]airplane_mode_on|contract_end_suspension|lock_sim_card_pin|unseat_sim_card[PERSONA:Hard],2,0,16,150,82,96
+96,workplace,451,2,1,15,150,138,381
+97,gaia2,scenario_universe_26_t89fwm/execution,scenario_universe_26_t89fwm_run_2_fd598074.json,1,15,150,116,207
+98,gaia2,scenario_universe_21_vqsr28/execution,scenario_universe_21_vqsr28_run_1_fd598074.json,1,15,150,116,207
+99,workbench,project_management/Take dmitri's most urgent task and reassign it to aisha.,rep1,1,15,150,78,98
+100,workbench,email/Forward the latest email about 'Task Update on Optimize database query for user management' to aisha,rep2,1,15,150,78,98
+101,workbench,multi_domain/please check the percent growth of total visits since Friday. If it grew by more than average session duration make a front-end backlog task called 'Improve average session duration' for nia that's due next Friday and schedule a 30 minute meeting called 'Discuss total visits' for us at the earliest slot i'm free tomorrow,rep3,0,15,150,20,98
+102,bfcl,multi_turn_miss_func_165,1,1,15,150,254,394
+103,bfcl,multi_turn_miss_param_104,1,0,15,150,140,394
+104,bfcl,multi_turn_miss_param_158,1,1,15,150,254,394
+105,gaia2,scenario_universe_27_9aqrhh/execution,scenario_universe_27_9aqrhh_run_1_fd598074.json,0,15,150,91,207
+106,gaia2,scenario_universe_25_tsrahx/execution,scenario_universe_25_tsrahx_run_2_fd598074.json,1,15,150,116,207
+107,workbench,"multi_domain/can you check if engaged users was more than 5 at any time since October 3? If so, delete all the leads assigned to Nadia's in the CRM and send them an email titled 'Reprioritising' saying 'engaged users looks good, so we no longer need you finding new leads'. If not say 'We need you to improve engaged users - TBD.'",rep2,1,15,150,78,98
+108,workbench,multi_domain/please check the percent growth of total visits since Friday. If it grew by more than average session duration make a front-end backlog task called 'Improve average session duration' for nia that's due next Friday and schedule a 30 minute meeting called 'Discuss total visits' for us at the earliest slot i'm free tomorrow,rep1,0,15,150,20,98
+109,workbench,multi_domain/Check the percent growth of average session duration since Saturday and if was more than engaged users make a backlog task called 'Improve engaged users' for leila on the front-end board with a deadline of next Friday. Also schedule a half-hour meeting called 'Discuss average session duration' with them at the first time I can do tomorrow,rep3,0,15,150,20,98
+110,bfcl,multi_turn_long_context_66,1,0,15,150,140,394
+111,workbench,"calendar/If I haven't met with fatima in the last 9 days, schedule a 30-minute meeting called 'catch-up' for my first free slot from tomorrow",rep2,0,15,150,20,98
+112,gaia2,scenario_universe_27_t914u5/execution,scenario_universe_27_t914u5_run_3_fd598074.json,0,15,150,91,207
+113,tau2,[mms_issue]break_app_storage_permission|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy],3,0,16,150,82,96
+114,bfcl,multi_turn_miss_param_92,1,0,15,150,140,394
+115,workplace,525,2,0,15,150,243,381
+116,bfcl,multi_turn_miss_func_168,1,1,15,150,254,394
+117,workbench,multi_domain/I haven't met with fatima in a while. if it's been longer than 10 days can you send them an email titled 'Catch up soon?' saying 'We haven't caught up in a while - can you send some availability over next week?',rep1,0,15,150,20,98
+118,workplace,281,2,0,15,150,243,381
+119,gaia2,scenario_universe_29_8hgfug/execution,scenario_universe_29_8hgfug_run_2_fd598074.json,1,15,150,116,207
+120,tau2,[service_issue]contract_end_suspension|unseat_sim_card[PERSONA:Hard],4,1,14,150,14,96
+121,tau2,[mobile_data_issue]airplane_mode_on|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Hard],4,1,14,150,14,96
+122,workbench,project_management/can you take aisha's most urgent task and reassign it to carlos?,rep2,1,15,150,78,98
+123,workplace,44,4,1,15,150,138,381
+124,workbench,analytics/Please plot for me the distribution of engaged users and total visits between September 3 and November 2,rep3,1,15,150,78,98
+125,tau2,[mms_issue]break_apn_mms_setting|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:Hard],1,1,14,150,14,96
+126,workbench,"multi_domain/can you check if engaged users was more than 5 at any time since November 29? If so, make a task for santiago on the backlog called 'Improve engaged users' on the front-end board that's due next Friday and book a half-hour meeting for us called 'Discuss engaged users' at the earliest time I can do tomorrow. otherwise send them an email titled 'New leads for you' saying 'engaged users looks good, so there are new leads for you' and then give them all Lena's leads in the CRM",rep2,0,15,150,20,98
+127,tau2,[service_issue]airplane_mode_on|lock_sim_card_pin|unseat_sim_card[PERSONA:Hard],1,0,16,150,82,96
+128,gaia2,scenario_universe_27_kmkli4/execution,scenario_universe_27_kmkli4_run_2_fd598074.json,1,15,150,116,207
+129,gaia2,scenario_universe_28_bmetsg/search,scenario_universe_28_bmetsg_run_3_ffc189a5.json,0,15,150,91,207
+130,bfcl,multi_turn_miss_param_159,1,1,15,150,254,394
+131,tau2,[service_issue]airplane_mode_on|contract_end_suspension|lock_sim_card_pin|unseat_sim_card[PERSONA:Hard],1,0,16,150,82,96
+132,workbench,"analytics/Is engaged users more than 2% lower than it was on Sunday? If so, please plot it as a line chart since then",rep1,0,15,150,20,98
+133,workplace,44,0,1,15,150,138,381
+134,workbench,analytics/Please plot for me the distribution of engaged users and average session duration between October 14 and November 6,rep3,1,15,150,78,98
+135,bfcl,multi_turn_miss_param_8,1,1,15,150,254,394
+136,bfcl,multi_turn_long_context_144,1,0,15,150,140,394
+137,workplace,450,1,0,15,150,243,381
+138,workplace,213,0,0,15,150,243,381
+139,workbench,calendar/Delete my meetings on Wednesday after 1:30,rep2,1,15,150,78,98
+140,workbench,"multi_domain/If engaged users was less than 1 at any time since September 26 make a backlog task 'Improve engaged users' for chenwei on the front-end board with a deadline of next Friday and schedule a half-hour meeting called 'Discuss engaged users' for us at the first time I can do tomorrow otherwise send them an email titled 'Recent engaged users' saying 'I noticed engaged users has been stable, nice work!''",rep3,1,15,150,78,98
+141,gaia2,scenario_universe_30_mxl1u0/execution,scenario_universe_30_mxl1u0_run_2_fd598074.json,0,15,150,91,207
+142,gaia2,scenario_universe_25_wua7gw/execution,scenario_universe_25_wua7gw_run_2_fd598074.json,1,15,150,116,207
+143,tau2,[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card[PERSONA:Easy],3,1,14,150,14,96
+144,gaia2,scenario_universe_27_h8d31g/search,scenario_universe_27_h8d31g_run_2_ffc189a5.json,0,15,150,91,207
+145,workplace,148,4,1,15,150,138,381
+146,gaia2,scenario_universe_25_ryl3q6/search,scenario_universe_25_ryl3q6_run_1_ffc189a5.json,0,15,150,91,207
+147,gaia2,scenario_universe_23_mt9sh6/execution,scenario_universe_23_mt9sh6_run_3_fd598074.json,1,15,150,116,207
+148,bfcl,multi_turn_long_context_192,1,0,15,150,140,394
+149,workplace,38,1,1,15,150,138,381
+150,gaia2,scenario_universe_21_nlq0de/execution,scenario_universe_21_nlq0de_run_3_fd598074.json,0,15,150,91,207
