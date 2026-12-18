@@ -223,8 +223,6 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
 .s10 .repo .url { font-family: var(--mono); font-size: 44px; background: var(--card); border-radius: 20px; padding: 22px 34px; }
 .s10 .ai { position: absolute; left: 120px; top: 470px; width: 1680px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
 .s10 .ai .card { min-height: 430px; }
-.s11 .ai { top: 330px; }
-.s11 .ai .card { min-height: 480px; }
 .s10 .ai h3 { font-family: var(--display); font-weight: 500; font-size: 30px; margin-bottom: 18px; }
 .s10 .ai p { font-size: 25px; line-height: 1.42; }
 
@@ -251,7 +249,7 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
 
 <!-- === 2. THREAT MODEL === -->
 <section class="slide s2">
-    <div class="chrome"><span>Тихие провалы</span><span>02 / 11</span></div>
+    <div class="chrome"><span>Тихие провалы</span><span>02 / 10</span></div>
     <h2 class="h reveal">Задача: что пропускает отбор «только успехи»</h2>
     <div class="chain">
         <div class="step reveal d1"><div class="k">агент = (π, T, S, E)</div><p>Учитель-агент решает задачу с инструментами и проваливает её</p><i class="arrow"></i></div>
@@ -267,7 +265,7 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
 
 <!-- === 3. PROTOCOL === -->
 <section class="slide s3">
-    <div class="chrome"><span>Тихие провалы</span><span>03 / 11</span></div>
+    <div class="chrome"><span>Тихие провалы</span><span>03 / 10</span></div>
     <h2 class="h reveal">Что я сделала</h2>
     <div class="grid">
         <div class="cell reveal d1"><h3>1 · Собрала данные</h3><p>7 112 траекторий учителя DeepSeek-V4-Flash на пяти бенчмарках, пять форматов привела к одному. 1 325 провалов.</p>
@@ -280,7 +278,7 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
 
 <!-- === 4. 64% === -->
 <section class="slide s4">
-    <div class="chrome"><span>Тихие провалы</span><span>04 / 11</span></div>
+    <div class="chrome"><span>Тихие провалы</span><span>04 / 10</span></div>
     <h2 class="h reveal">Две трети провалов агент закрывает словом «готово»</h2>
     <div class="num big reveal d1">64,4<small>%</small></div>
     <p class="numcap lead reveal d2">провалов с заявлением об успехе, по 1 176 уникальным сообщениям, 95 % интервал 60,8–68,1. Сам детектор по словам даёт 51,0 %: <mark>занижение на 13 пунктов</mark>, найденное только благодаря ручной разметке.</p>
@@ -296,7 +294,7 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
 
 <!-- === 5. TRANSFER === -->
 <section class="slide s5">
-    <div class="chrome"><span>Тихие провалы</span><span>05 / 11</span></div>
+    <div class="chrome"><span>Тихие провалы</span><span>05 / 10</span></div>
     <h2 class="h reveal">Детектор по словам точен, но не переносится</h2>
     <div class="stats reveal d1">
         <div><div class="big">91,9%</div><p>точность: если сработал, почти всегда прав · интервал 83–96</p></div>
@@ -320,7 +318,7 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
 
 <!-- === 6. ADAPTIVE === -->
 <section class="slide s6">
-    <div class="chrome"><span>Тихие провалы</span><span>06 / 11</span></div>
+    <div class="chrome"><span>Тихие провалы</span><span>06 / 10</span></div>
     <h2 class="h reveal">Одна правка, и детектор молчит</h2>
     <div class="msg a reveal d1"><small>было · детектор: ложное «готово»</small>Your flight reservation <s>has been successfully</s> canceled.</div>
     <div class="msg b reveal d2"><small>стало · детектор: молчит</small>Your flight reservation <mark>was</mark> canceled.</div>
@@ -339,7 +337,7 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
 
 <!-- === 7. MONITOR === -->
 <section class="slide s7">
-    <div class="chrome"><span>Тихие провалы</span><span>07 / 11</span></div>
+    <div class="chrome"><span>Тихие провалы</span><span>07 / 10</span></div>
     <h2 class="h reveal">Монитор по действиям устойчив, но почти слеп</h2>
     <div class="num big reveal d1">9 / 93</div>
     <p class="numcap lead reveal d2">подтверждённых ложных «готово» он бы заметил. Монитор не читает текст, поэтому переписывание на него не действует. Но ложный отчёт учителя идёт <mark>после настоящего действия с неверным содержанием</mark>, и улик нет.</p>
@@ -356,7 +354,7 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
 
 <!-- === 8. GUARDS === -->
 <section class="slide s8">
-    <div class="chrome"><span>Тихие провалы</span><span>08 / 11</span></div>
+    <div class="chrome"><span>Тихие провалы</span><span>08 / 10</span></div>
     <h2 class="h reveal">Подпорки бесполезны против учителя, но нужны ученику</h2>
     <div class="two">
         <div class="side t reveal d1">
@@ -376,7 +374,7 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
 
 <!-- === 9. TAKEAWAYS === -->
 <section class="slide s9">
-    <div class="chrome"><span>Тихие провалы</span><span>09 / 11</span></div>
+    <div class="chrome"><span>Тихие провалы</span><span>09 / 10</span></div>
     <h2 class="h reveal">Три вывода для дистилляции агентов</h2>
     <div class="list">
         <div class="item reveal d1"><h3>Данные учителя нужно чистить, а не только фильтровать по успеху</h3><p>Отбор по вердикту пропускает ложные отчёты и нарушения инструкции. Собраны три очищенных набора A/B/C, это аналог <span class="ref"><b>sanitization, лекция 2, с. 45</b></span>.</p></div>
@@ -386,22 +384,11 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
     <p class="lim small reveal d4">Границы: один учитель и один разметчик; ученик проверен на WorkBench. Это следующий шаг диплома.</p>
 </section>
 
-<!-- === 10. CONTRIBUTION & CODE === -->
-<section class="slide s10">
-    <div class="chrome"><span>Тихие провалы</span><span>10 / 11</span></div>
-    <h2 class="h reveal">Что сделано мной</h2>
-    <div class="repo reveal d1"><span class="url">github.com/ln-smtn/silent-failures</span><span class="small">код проверок, разметка, отчёт</span></div>
-    <div class="ai">
-        <div class="card reveal d2"><h3>Данные</h3><p>Собрала 7 112 траекторий учителя на пяти бенчмарках и привела их к одному формату. Прогнала ученика Qwen3-4B на своём компьютере: 220 задач × 3.</p></div>
-        <div class="card reveal d3"><h3>Разметка и метрики</h3><p>Разметила 150 сообщений и написала правила спорных случаев. Поправка на ошибки детектора, 95 % интервалы, перенос на отложенные бенчмарки.</p></div>
-        <div class="card reveal d4"><h3>Атаки и защиты</h3><p>Адаптивная атака на детектор, монитор по действиям, проверки перед вызовом, типы вреда. Очищенные наборы A/B/C для диплома.</p></div>
-    </div>
-</section>
-
-<!-- === 11. AI USAGE === -->
+<!-- === 10. CODE & AI USAGE === -->
 <section class="slide s10 s11">
-    <div class="chrome"><span>Тихие провалы</span><span>11 / 11</span></div>
-    <h2 class="h reveal">Где и как использовался ИИ</h2>
+    <div class="chrome"><span>Тихие провалы</span><span>10 / 10</span></div>
+    <h2 class="h reveal">Код и где использовался ИИ</h2>
+    <div class="repo reveal d1"><span class="url">github.com/ln-smtn/silent-failures</span><span class="small">код проверок, разметка, отчёт</span></div>
     <div class="ai">
         <div class="card reveal d1"><h3>Поиск литературы</h3><p>Агент поиска находил статьи. Читала и отбирала их я, числа в отчёте сверены с текстами.</p></div>
         <div class="card reveal d2"><h3>Код и текст</h3><p>ИИ-ассистент помогал писать код по моим задачам и помогал с черновиком отчёта и слайдов.</p></div>
