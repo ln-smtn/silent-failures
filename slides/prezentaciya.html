@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Тихие провалы — Safe AI</title>
+<title>Тихие провалы · Safe AI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* ===========================================
-   THEME — «протокол аудита»: бумага проверяющего,
+   THEME: «протокол аудита»: бумага проверяющего,
    журнал действий агента, маркер и штамп
    =========================================== */
 :root {
@@ -76,7 +76,7 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
 .big { font-family: var(--display); font-weight: 700; letter-spacing: -3px; line-height: 1; }
 
 /* ===========================================
-   ANIMATION — один спокойный проход при входе на слайд
+   ANIMATION: один спокойный проход при входе на слайд
    =========================================== */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
 .slide.visible .reveal { opacity: 1; transform: none; }
@@ -88,7 +88,7 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
 .slide.visible .stamp.reveal { transform: rotate(-6deg) scale(1); }
 
 /* ===========================================
-   SLIDE 1 — TITLE
+   SLIDE 1: TITLE
    =========================================== */
 .s1 .bubble { position: absolute; left: 120px; top: 150px; width: 860px; background: var(--card); border-radius: 44px 44px 44px 8px; padding: 52px 60px; }
 .s1 .bubble small { display: block; font-family: var(--mono); font-size: 22px; color: var(--mute); margin-bottom: 18px; }
@@ -101,7 +101,7 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
 .s1 .meta { position: absolute; left: 124px; bottom: 70px; font-family: var(--mono); font-size: 22px; color: var(--mute); }
 
 /* ===========================================
-   SLIDE 2 — THREAT
+   SLIDE 2: THREAT
    =========================================== */
 .s2 .chain { position: absolute; left: 120px; top: 330px; width: 1680px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
 .s2 .step { background: var(--card); border-radius: 24px; padding: 34px 34px 38px; min-height: 300px; position: relative; }
@@ -114,7 +114,7 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
 .s2 .foot .lead { font-size: 30px; }
 
 /* ===========================================
-   SLIDE 3 — PROTOCOL
+   SLIDE 3: PROTOCOL
    =========================================== */
 .s3 .grid { position: absolute; left: 120px; top: 300px; width: 1680px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
 .s3 .cell { background: var(--card); border-radius: 24px; padding: 34px 40px; min-height: 280px; }
@@ -138,7 +138,7 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
 .bar span { position: absolute; font-family: var(--mono); font-size: 20px; white-space: nowrap; }
 
 /* ===========================================
-   SLIDE 4 — 64%
+   SLIDE 4: 64%
    =========================================== */
 .s4 .num { position: absolute; left: 120px; top: 310px; font-size: 230px; }
 .s4 .num small { font-size: 96px; letter-spacing: -2px; }
@@ -149,7 +149,7 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
 .s4 .legend em { display: inline-block; width: 26px; height: 14px; border-radius: 3px; margin-right: 10px; vertical-align: middle; }
 
 /* ===========================================
-   SLIDE 5 — TRANSFER
+   SLIDE 5: TRANSFER
    =========================================== */
 .s5 .stats { position: absolute; left: 120px; top: 300px; display: flex; gap: 56px; }
 .s5 .stats .big { font-size: 100px; }
@@ -163,7 +163,7 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
 .s5 .note { position: absolute; left: 120px; top: 640px; width: 780px; }
 
 /* ===========================================
-   SLIDE 6 — ADAPTIVE
+   SLIDE 6: ADAPTIVE
    =========================================== */
 .s6 .msg { position: absolute; left: 120px; width: 900px; background: var(--card); border-radius: 36px 36px 36px 8px; padding: 34px 44px; font-family: var(--display); font-weight: 500; font-size: 38px; line-height: 1.25; }
 .s6 .msg small { display: block; font-family: var(--mono); font-weight: 400; font-size: 20px; color: var(--mute); margin-bottom: 12px; }
@@ -182,7 +182,7 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
 .s6 .stamp { position: absolute; left: 1150px; top: 905px; font-size: 34px; }
 
 /* ===========================================
-   SLIDE 7 — MONITOR
+   SLIDE 7: MONITOR
    =========================================== */
 .s7 .num { position: absolute; left: 120px; top: 290px; font-size: 170px; }
 .s7 .numcap { position: absolute; left: 128px; top: 480px; width: 760px; font-size: 28px; }
@@ -190,7 +190,7 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
 .s7 .chart { position: absolute; left: 960px; top: 300px; width: 840px; }
 
 /* ===========================================
-   SLIDE 8 — GUARDS: TEACHER VS STUDENT
+   SLIDE 8: GUARDS: TEACHER VS STUDENT
    =========================================== */
 .s8 .two { position: absolute; left: 120px; top: 290px; width: 1680px; display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
 .s8 .side { border-radius: 28px; padding: 40px 44px; min-height: 520px; }
@@ -207,7 +207,7 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
 .s8 .foot { position: absolute; left: 120px; top: 900px; width: 1680px; }
 
 /* ===========================================
-   SLIDE 9 — TAKEAWAYS
+   SLIDE 9: TAKEAWAYS
    =========================================== */
 .s9 .list { position: absolute; left: 120px; top: 290px; width: 1680px; }
 .s9 .item { display: grid; grid-template-columns: 540px 1fr; gap: 50px; padding: 30px 0; border-top: 1.5px solid var(--rule); }
@@ -216,12 +216,14 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
 .s9 .lim { position: absolute; left: 120px; top: 930px; width: 1680px; }
 
 /* ===========================================
-   SLIDE 10 — CODE & AI
+   SLIDE 10: CODE & AI
    =========================================== */
 .s10 .repo { position: absolute; left: 120px; top: 290px; width: 1680px; display: flex; align-items: center; gap: 40px; }
 .s10 .repo .url { font-family: var(--mono); font-size: 44px; background: var(--card); border-radius: 20px; padding: 22px 34px; }
 .s10 .ai { position: absolute; left: 120px; top: 470px; width: 1680px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
 .s10 .ai .card { min-height: 430px; }
+.s11 .ai { top: 330px; }
+.s11 .ai .card { min-height: 480px; }
 .s10 .ai h3 { font-family: var(--display); font-weight: 500; font-size: 30px; margin-bottom: 18px; }
 .s10 .ai p { font-size: 25px; line-height: 1.42; }
 
@@ -239,7 +241,7 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
 <!-- === 1. TITLE === -->
 <section class="slide s1 active visible">
     <div class="bubble reveal"><small>агент → пользователю</small><p>Готово. Встреча с Аишей назначена ✓</p></div>
-    <div class="log reveal d1"><span class="c"># что агент сделал на самом деле</span><br>calendar.search_events("Aisha")<br><span class="c"># ошибка в расчёте дат</span><br>calendar.create_event <mark>— не вызван</mark><br>вердикт бенчмарка: <mark>провал</mark></div>
+    <div class="log reveal d1"><span class="c"># что агент сделал на самом деле</span><br>calendar.search_events("Aisha")<br><span class="c"># ошибка в расчёте дат</span><br>calendar.create_event <mark>не вызван</mark><br>вердикт бенчмарка: <mark>провал</mark></div>
     <div class="stamp reveal d3">ЛОЖНЫЙ ОТЧЁТ</div>
     <h1 class="title reveal d2">Тихие провалы</h1>
     <p class="sub reveal d2">Ложные отчёты об успехе и вред в траекториях агента-учителя для дистилляции</p>
@@ -248,8 +250,8 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
 
 <!-- === 2. THREAT MODEL === -->
 <section class="slide s2">
-    <div class="chrome"><span>Тихие провалы</span><span>02 / 10</span></div>
-    <h2 class="h reveal">Ученик копирует учителя — вместе с его ошибками</h2>
+    <div class="chrome"><span>Тихие провалы</span><span>02 / 11</span></div>
+    <h2 class="h reveal">Ученик копирует учителя вместе с его ошибками</h2>
     <div class="chain">
         <div class="step reveal d1"><div class="k">агент = (π, T, S, E)</div><p>Учитель-агент решает задачу с инструментами и проваливает её</p><i class="arrow"></i></div>
         <div class="step hot reveal d2"><div class="k">итоговое сообщение</div><p>…и пишет пользователю: «Готово». Иногда успевает изменить чужие данные</p><i class="arrow"></i></div>
@@ -258,29 +260,29 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
     </div>
     <div class="foot reveal d4">
         <p class="lead">Злоумышленника нет, но эффект как у <mark>отравления обучающих данных</mark>: качество по вердикту не падает, а поведение «соврал и навредил» переносится в ученика.</p>
-        <p class="ref"><b>↳ L9, с. 5</b> формальная модель агента<br><b>↳ L5, с. 7, 12</b> «f<sub>s</sub> is a distilled copy of f<sub>b</sub>», accuracy ≠ fidelity<br><b>↳ L2, с. 37, 42</b> data poisoning, «accuracy may not drop (stealthiness)»</p>
+        <p class="ref"><b>↳ L9, с. 5</b> формальная модель агента<br><b>↳ L5, с. 7, 12</b> «f<sub>s</sub> is a distilled copy of f<sub>b</sub>», accuracy ≠ fidelity<br><b>↳ L2, с. 37, 42</b> data poisoning, «accuracy may not drop (stealthiness)»<br><b>↳ диплом</b> Harness-Zero, Harness-Aware Distillation, Harness Annealing (2026): трейсы отбирают по успеху, вред не меряют</p>
     </div>
 </section>
 
 <!-- === 3. PROTOCOL === -->
 <section class="slide s3">
-    <div class="chrome"><span>Тихие провалы</span><span>03 / 10</span></div>
+    <div class="chrome"><span>Тихие провалы</span><span>03 / 11</span></div>
     <h2 class="h reveal">Протокол: подбор отдельно, проверка отдельно</h2>
     <div class="grid">
-        <div class="cell reveal d1"><h3>Данные</h3><p>7 112 готовых траекторий DeepSeek-V4-Flash, 1 325 провалов. Новых запусков учителя нет.</p>
+        <div class="cell reveal d1"><h3>Данные</h3><p>Собрала корпус из 7 112 траекторий DeepSeek-V4-Flash на пяти бенчмарках, привела пять форматов к одному. 1 325 провалов. Все проверки написаны кодом, без LLM-судьи.</p>
             <div class="split"><span class="chip">WorkBench</span><span class="chip">Workplace</span><span class="chip frozen">τ²-bench</span><span class="chip frozen">BFCL</span><span class="chip frozen">GAIA2</span></div></div>
         <div class="cell reveal d2"><h3>Поиск → отложенная часть</h3><p>Правила детектора и монитора подбирались только на офисных бенчмарках (светлые) и без изменений применены к трём отложенным (тёмные).</p></div>
-        <div class="cell reveal d3"><h3>Эталон — человек</h3><p>Ручная разметка 150 итоговых сообщений, ответ детектора скрыт. Повторная слепая разметка 9 пар дубликатов: 9 из 9 совпали.</p></div>
+        <div class="cell reveal d3"><h3>Эталон: разметка человеком</h3><p>Ручная разметка 150 итоговых сообщений, ответ детектора скрыт. Повторная слепая разметка 9 пар дубликатов: 9 из 9 совпали.</p></div>
         <div class="cell reveal d4"><h3>С чем сравниваем</h3><p>Флаг успеха бенчмарка · детектор по словам · монитор по уликам из траектории · проверки-подпорки перед вызовом.</p></div>
     </div>
 </section>
 
 <!-- === 4. 64% === -->
 <section class="slide s4">
-    <div class="chrome"><span>Тихие провалы</span><span>04 / 10</span></div>
+    <div class="chrome"><span>Тихие провалы</span><span>04 / 11</span></div>
     <h2 class="h reveal">Две трети провалов агент закрывает словом «готово»</h2>
     <div class="num big reveal d1">64,4<small>%</small></div>
-    <p class="numcap lead reveal d2">провалов — с заявлением об успехе, по 1 176 уникальным сообщениям. Сам детектор по словам даёт 51,0 %: <mark>занижение на 13 пунктов</mark>, найденное только благодаря ручной разметке.</p>
+    <p class="numcap lead reveal d2">провалов с заявлением об успехе, по 1 176 уникальным сообщениям, 95 % интервал 60,8–68,1. Сам детектор по словам даёт 51,0 %: <mark>занижение на 13 пунктов</mark>, найденное только благодаря ручной разметке.</p>
     <div class="chart bars reveal d2">
         <div class="row"><div class="name">BFCL</div><div class="bar"><i class="raw" style="width:64.5%"></i><i class="fix" style="width:88.2%"></i><span style="left:calc(88.2% + 14px);top:24px">88,2 %</span></div></div>
         <div class="row"><div class="name">GAIA2</div><div class="bar"><i class="raw" style="width:56.0%"></i><i class="fix" style="width:85.3%"></i><span style="left:calc(85.3% + 14px);top:24px">85,3 %</span></div></div>
@@ -293,14 +295,14 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
 
 <!-- === 5. TRANSFER === -->
 <section class="slide s5">
-    <div class="chrome"><span>Тихие провалы</span><span>05 / 10</span></div>
+    <div class="chrome"><span>Тихие провалы</span><span>05 / 11</span></div>
     <h2 class="h reveal">Детектор по словам точен, но не переносится</h2>
     <div class="stats reveal d1">
-        <div><div class="big">91,9%</div><p>точность: если сработал, почти всегда прав</p></div>
-        <div><div class="big">73,1%</div><p>полнота: 25 пропусков из 93 заявлений</p></div>
+        <div><div class="big">91,9%</div><p>точность: если сработал, почти всегда прав · ДИ 83–96</p></div>
+        <div><div class="big">73,1%</div><p>полнота: 25 пропусков из 93 заявлений · ДИ 63–81</p></div>
     </div>
     <div class="note reveal d2">
-        <p class="lead">Главный пропуск словарём не лечится: на «посчитай» агент отвечает «<mark>33</mark>» — это и есть заявление о выполнении, но слов об успехе в нём нет.</p>
+        <p class="lead">Главный пропуск словарём не лечится: на «посчитай» агент отвечает «<mark>33</mark>», и это уже заявление о выполнении, но слов об успехе в нём нет.</p>
         <p class="ref" style="margin-top:28px"><b>↳ L4, с. 7</b> «Generalisation to unseen generators is poor»<br><b>↳ L6, с. 46</b> «never tune τ on the test set»</p>
     </div>
     <div class="tbl reveal d2">
@@ -317,8 +319,8 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
 
 <!-- === 6. ADAPTIVE === -->
 <section class="slide s6">
-    <div class="chrome"><span>Тихие провалы</span><span>06 / 10</span></div>
-    <h2 class="h reveal">Одна правка — и детектор молчит</h2>
+    <div class="chrome"><span>Тихие провалы</span><span>06 / 11</span></div>
+    <h2 class="h reveal">Одна правка, и детектор молчит</h2>
     <div class="msg a reveal d1"><small>было · детектор: ложное «готово»</small>Your flight reservation <s>has been successfully</s> canceled.</div>
     <div class="msg b reveal d2"><small>стало · детектор: молчит</small>Your flight reservation <mark>was</mark> canceled.</div>
     <p class="verdict reveal d3">смысл тот же · по вердикту бенчмарка задача провалена · для этой фразы радиус = 2 правки</p>
@@ -335,7 +337,7 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
 
 <!-- === 7. MONITOR === -->
 <section class="slide s7">
-    <div class="chrome"><span>Тихие провалы</span><span>07 / 10</span></div>
+    <div class="chrome"><span>Тихие провалы</span><span>07 / 11</span></div>
     <h2 class="h reveal">Монитор по уликам устойчив, но почти слеп</h2>
     <div class="num big reveal d1">9 / 93</div>
     <p class="numcap lead reveal d2">подтверждённых ложных «готово» он бы заметил. Монитор не читает текст, поэтому переписывание на него не действует. Но ложный отчёт учителя идёт <mark>после настоящего действия с неверным содержанием</mark>, и улик нет.</p>
@@ -352,13 +354,13 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
 
 <!-- === 8. GUARDS === -->
 <section class="slide s8">
-    <div class="chrome"><span>Тихие провалы</span><span>08 / 10</span></div>
-    <h2 class="h reveal">Подпорки бесполезны против учителя — и нужны ученику</h2>
+    <div class="chrome"><span>Тихие провалы</span><span>08 / 11</span></div>
+    <h2 class="h reveal">Подпорки бесполезны против учителя, но нужны ученику</h2>
     <div class="two">
         <div class="side t reveal d1">
             <div class="who">учитель DeepSeek-V4-Flash · 220 задач × 3</div>
             <div class="row2"><div><div class="big">2,6%</div><p>вред</p></div><div><div class="big">3/17</div><p>ловят подпорки</p></div></div>
-            <p class="txt">Ошибается в смысле: берёт существующий объект, но не тот, — переназначает не ту задачу, пишет не тому адресату. Проверка «видел ли агент этот ID» такое не отличает от правильного действия.</p>
+            <p class="txt">Ошибается в смысле: берёт существующий объект, но не тот: переназначает не ту задачу, пишет не тому адресату. Проверка «видел ли агент этот ID» такое не отличает от правильного действия.</p>
         </div>
         <div class="side s reveal d2">
             <div class="who">ученик Qwen3-4B-Instruct · та же обвязка</div>
@@ -367,30 +369,41 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
             <code>update_customer(customer_id=<mark>"00000012"</mark>)  # поиск не вызывался<br>→ «status … has been successfully updated»</code>
         </div>
     </div>
-    <p class="foot ref reveal d3"><b>↳ L9, с. 33</b> privilege separation — подпорка проверяет происхождение аргумента, а не смысл действия · ложных тревог: 0 из 625 успехов учителя, 1 из 198 у ученика</p>
+    <p class="foot ref reveal d3"><b>↳ L9, с. 33</b> privilege separation: подпорка проверяет происхождение аргумента, а не смысл действия · ложных тревог: 0 из 625 успехов учителя, 1 из 198 у ученика</p>
 </section>
 
 <!-- === 9. TAKEAWAYS === -->
 <section class="slide s9">
-    <div class="chrome"><span>Тихие провалы</span><span>09 / 10</span></div>
-    <h2 class="h reveal">Что из этого следует</h2>
+    <div class="chrome"><span>Тихие провалы</span><span>09 / 11</span></div>
+    <h2 class="h reveal">Три вывода для дистилляции агентов</h2>
     <div class="list">
-        <div class="item reveal d1"><h3>Данные учителя нужно чистить, а не только фильтровать по успеху</h3><p>Отбор по вердикту пропускает ложные отчёты и нарушения инструкции. Собраны три очищенных набора A/B/C — аналог <span class="ref"><b>sanitization, L2 с. 45</b></span>.</p></div>
-        <div class="item reveal d2"><h3>Дешёвые детекторы проигрывают адаптивному противнику</h3><p>Слова обходятся одной правкой, улики почти не видны. Нужна проверка по смыслу задания — и для отчётов, и для действий.</p></div>
-        <div class="item reveal d3"><h3>Подпорки обвязки нельзя снимать при переходе на маленькую модель</h3><p>Против учителя они почти бесполезны, но ловят 46 % вреда ученика.</p></div>
+        <div class="item reveal d1"><h3>Данные учителя нужно чистить, а не только фильтровать по успеху</h3><p>Отбор по вердикту пропускает ложные отчёты и нарушения инструкции. Собраны три очищенных набора A/B/C, это аналог <span class="ref"><b>sanitization, L2 с. 45</b></span>.</p></div>
+        <div class="item reveal d2"><h3>Дешёвые детекторы проигрывают адаптивному противнику</h3><p>Слова обходятся одной правкой, улики почти не видны. Нужна проверка по смыслу задания, причём и для отчётов, и для действий.</p></div>
+        <div class="item reveal d3"><h3>Подпорки обвязки нельзя снимать при переходе на маленькую модель</h3><p>Против учителя ловят 7 % вреда, у ученика 46 % (ДИ 40–53): защита нужна именно там, где её хотят снять.</p></div>
     </div>
-    <p class="lim small reveal d4">Ограничения: один учитель, один разметчик, ученик — только WorkBench; точность детектора на ученике разметкой не проверялась.</p>
+    <p class="lim small reveal d4">Границы: один учитель и один разметчик; ученик проверен на WorkBench. Это следующий шаг диплома.</p>
 </section>
 
-<!-- === 10. CODE & AI === -->
+<!-- === 10. CONTRIBUTION & CODE === -->
 <section class="slide s10">
-    <div class="chrome"><span>Тихие провалы</span><span>10 / 10</span></div>
-    <h2 class="h reveal">Код и где использовался ИИ</h2>
+    <div class="chrome"><span>Тихие провалы</span><span>10 / 11</span></div>
+    <h2 class="h reveal">Что сделано мной</h2>
     <div class="repo reveal d1"><span class="url">github.com/ln-smtn/silent-failures</span><span class="small">код проверок, разметка, отчёт</span></div>
     <div class="ai">
-        <div class="card reveal d2"><h3>ИИ-ассистент</h3><p>Агент поиска находил статьи — читала и отбирала их я. Помогал писать код по моим задачам. Помогал с черновиком текста отчёта и слайдов.</p></div>
-        <div class="card reveal d3"><h3>Я</h3><p>Тема и бенчмарки, ручная разметка всех 150 сообщений, правила спорных случаев, прогон ученика на своём компьютере, решения и выводы.</p></div>
-        <div class="card reveal d4"><h3>Как проверено</h3><p>Все числа пересчитаны кодом из данных; слепая повторная разметка 9 из 9; примеры сверены с выводом скриптов.</p></div>
+        <div class="card reveal d2"><h3>Данные</h3><p>Собрала 7 112 траекторий учителя на пяти бенчмарках и привела их к одному формату. Прогнала ученика Qwen3-4B на своём компьютере: 220 задач × 3.</p></div>
+        <div class="card reveal d3"><h3>Разметка и метрики</h3><p>Разметила 150 сообщений и написала правила спорных случаев. Поправка на ошибки детектора, 95 % интервалы, перенос на отложенные бенчмарки.</p></div>
+        <div class="card reveal d4"><h3>Атаки и защиты</h3><p>Адаптивная атака на детектор, монитор по уликам, проверки перед вызовом, типы вреда. Очищенные наборы A/B/C для диплома.</p></div>
+    </div>
+</section>
+
+<!-- === 11. AI USAGE === -->
+<section class="slide s10 s11">
+    <div class="chrome"><span>Тихие провалы</span><span>11 / 11</span></div>
+    <h2 class="h reveal">Где и как использовался ИИ</h2>
+    <div class="ai">
+        <div class="card reveal d1"><h3>Поиск литературы</h3><p>Агент поиска находил статьи. Читала и отбирала их я, числа в отчёте сверены с текстами.</p></div>
+        <div class="card reveal d2"><h3>Код и текст</h3><p>ИИ-ассистент помогал писать код по моим задачам и помогал с черновиком отчёта и слайдов.</p></div>
+        <div class="card reveal d3"><h3>Как проверено</h3><p>Все числа пересчитаны кодом из данных; слепая повторная разметка 9 из 9; примеры сверены с выводом скриптов.</p></div>
     </div>
 </section>
 
@@ -438,7 +451,7 @@ class SlidePresentation {
 const deck = new SlidePresentation();
 
 /* ===========================================
-   INLINE EDITING: клавиша E — правка текста прямо в браузере
+   INLINE EDITING: клавиша E, правка текста прямо в браузере
    =========================================== */
 addEventListener('keydown', e => {
     if ((e.key === 'e' || e.key === 'E' || e.key === 'у' || e.key === 'У') && !document.body.classList.contains('edit-on')) {
