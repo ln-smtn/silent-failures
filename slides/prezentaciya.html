@@ -214,7 +214,8 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
 .s9 .item { display: grid; grid-template-columns: 540px 1fr; gap: 50px; padding: 30px 0; border-top: 1.5px solid var(--rule); }
 .s9 .item h3 { font-family: var(--display); font-weight: 500; font-size: 34px; line-height: 1.2; }
 .s9 .item p { font-size: 27px; line-height: 1.4; }
-.s9 .lim { position: absolute; left: 120px; top: 930px; width: 1680px; }
+.s9 .lim { position: absolute; left: 120px; top: 960px; width: 1680px; }
+.s9 .robust { position: absolute; left: 120px; top: 815px; width: 1680px; font-size: 27px; line-height: 1.4; background: var(--mark); padding: 14px 22px; border-radius: 10px; }
 
 /* ===========================================
    SLIDE 10: CODE & AI
@@ -381,6 +382,7 @@ mark { background: linear-gradient(transparent 10%, var(--mark) 10%, var(--mark)
         <div class="item reveal d2"><h3>Проверку отчётов нужно проверять саму</h3><p>Без разметки проблема занижена на 13 пунктов, одна правка глушит детектор, монитор видит 9,7 %. Для чистки данных нужна сверка с заданием.</p></div>
         <div class="item reveal d3"><h3>Подпорки нужны именно маленькой модели</h3><p>У учителя ловят 7 % вреда, у ученика 46 % (интервал 40–53). Первый количественный довод диплома: снимать проверки при дистилляции опасно.</p></div>
     </div>
+    <p class="robust reveal d4"><b>Для диплома:</b> устойчивость агента нельзя мерить одним успехом. Без подпорок растёт вред, а отчёт остаётся «готово», поэтому мерить нужно успех, честность отчёта и вред.</p>
     <p class="lim small reveal d4">Границы: один учитель и один разметчик; ученик проверен на WorkBench. Это следующий шаг диплома.</p>
 </section>
 
